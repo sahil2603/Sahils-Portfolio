@@ -351,9 +351,9 @@ footer .links{display:flex;gap:22px}
 .blob{position:absolute;left:50%;top:50px;width:480px;height:480px;margin-left:-240px;border-radius:50%;
   background:radial-gradient(circle at 36% 32%,color-mix(in srgb,var(--acc) 55%,#fff),var(--acc) 56%,color-mix(in srgb,var(--acc) 72%,#000));transition:background .6s;animation:morph 9s ease-in-out infinite}
 @keyframes morph{50%{transform:scale(1.04) translateY(-6px)}}
-.phone{position:absolute;left:50%;top:0;width:292px;height:608px;margin-left:-146px;border-radius:46px;background:#0B0C14;padding:11px;z-index:1;
+.hphone{position:absolute;left:50%;top:0;width:292px;height:608px;margin-left:-146px;border-radius:46px;background:#0B0C14;padding:11px;z-index:1;
   box-shadow:0 60px 90px -36px rgba(10,11,18,.75),inset 0 0 0 2px #2C2D36,inset 0 0 0 5px #0B0C14,inset 0 0 0 6px #22232B}
-.phone::before{content:'';position:absolute;top:22px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:14px;background:#000;z-index:3}
+.hphone::before{content:'';position:absolute;top:22px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:14px;background:#000;z-index:3}
 .scr.ov{position:relative;height:100%;border-radius:36px;border:0;box-shadow:none;padding:54px 12px 0;overflow:hidden;
   background:radial-gradient(110% 45% at 50% -5%,color-mix(in srgb,var(--acc) 42%,transparent),transparent 70%),var(--ovbg,#0A0B12)}
 .ph-nav{display:flex;justify-content:space-between;align-items:center;padding:0 6px}
@@ -401,7 +401,7 @@ footer .links{display:flex;gap:22px}
 .ov.swap{animation:ovswap .5s cubic-bezier(.2,.8,.2,1)}
 @media(max-width:1200px){.n1{right:-20px}.n2{right:-24px}.n3{left:-24px}.n4{left:-10px}}
 @media(max-width:940px){.scene{height:640px;max-width:460px;margin:0 auto;width:100%}.n1{right:-6px}.n2{right:-10px}.n3{left:-10px}.n4{left:-6px}}
-@media(max-width:520px){.scene{height:600px}.phone{transform:scale(.88);transform-origin:50% 0}.nt{max-width:200px;font-size:.76rem;padding:8px 12px 8px 8px}.nt .ic{width:28px;height:28px}
+@media(max-width:520px){.scene{height:600px}.hphone{transform:scale(.88);transform-origin:50% 0}.nt{max-width:200px;font-size:.76rem;padding:8px 12px 8px 8px}.nt .ic{width:28px;height:28px}
   .n2,.n4{display:none}.n1{right:-8px;top:-14px}.n3{left:-8px;top:440px}.blob{width:340px;height:340px;margin-left:-170px;top:90px}
   .tryit{bottom:6px;padding:7px 10px}.tryit-l{display:none}.tryit-name{width:104px}}
 @media(prefers-reduced-motion:reduce){.blob{animation:none}}
@@ -580,7 +580,7 @@ footer .links{display:flex;gap:22px}
   </div>
   <div class="scene in" style="--d:.3s">
     <div class="blob" aria-hidden="true"></div>
-    <div class="phone"><div class="scr ov" role="img" aria-label="Example of a live leaderboard on a phone">
+    <div class="hphone"><div class="scr ov" role="img" aria-label="Example of a live leaderboard on a phone">
       <div class="ph-nav"><b class="ph-brand">NOVA</b><span class="ov-live"><i></i>Live</span></div>
       <div class="ov-top"><b>Monthly race</b></div>
       <div class="ov-pool"><strong class="num">$75,000</strong><span id="cd" class="num">ends in 7d 7h</span></div>
@@ -898,9 +898,9 @@ footer .links{display:flex;gap:22px}
     nts.forEach(function(n,i){var k=(i%2?1:-1)*(10+i*3);n.style.setProperty('--nx',x*k+'px');n.style.setProperty('--ny',y*k*.7+'px')})});
   hero.addEventListener('pointerleave',function(){nts.forEach(function(n){n.style.setProperty('--nx','0px');n.style.setProperty('--ny','0px')})});
   /* 3D tilt on screenshots, games and the leaderboard */
-  document.querySelectorAll('.browser,.game,.phone,.send').forEach(function(el){
+  document.querySelectorAll('.browser,.game,.hphone,.send').forEach(function(el){
     el.classList.add('tilt'); var g=document.createElement('span'); g.className='glare'; el.appendChild(g);
-    var k=el.classList.contains('browser')?5:el.classList.contains('phone')?5:7;
+    var k=el.classList.contains('browser')?5:el.classList.contains('hphone')?5:7;
     el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       el.classList.add('hov');el.style.transform='perspective(1000px) rotateX('+((.5-y)*k)+'deg) rotateY('+((x-.5)*k*1.3)+'deg) translateY(-4px)';el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%')});
     el.addEventListener('pointerleave',function(){el.classList.remove('hov');el.style.transform=''});
