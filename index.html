@@ -171,6 +171,110 @@ section{padding:110px 0 0}
 .tags span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:.92rem}
 @media(max-width:760px){.svc{grid-template-columns:1fr}}
 
+/* services bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 20px;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.bt:hover{transform:translateY(-4px);box-shadow:0 24px 44px -30px rgba(18,19,24,.5);border-color:#C7CBD4}
+.bt.w2{grid-column:span 2}
+.bt h3{font-size:1.08rem;margin:16px 8px 6px}
+.bt p{margin:0 8px;color:var(--muted);font-size:.93rem;line-height:1.55}
+.bt.key h3::after{content:'Most asked for';display:inline-block;white-space:nowrap;margin-left:10px;vertical-align:2px;font:700 .7rem Archivo,sans-serif;color:var(--orange-d);background:rgba(240,98,26,.1);padding:3px 8px;border-radius:4px}
+.demo{position:relative;height:178px;border-radius:10px;background:radial-gradient(120% 80% at 50% 0,#1D2030,#0F1119);color:#C5C8D1;overflow:hidden;font-size:.8rem;padding:14px;display:flex;flex-direction:column;justify-content:center}
+.demo>img{margin:auto;width:56px}
+.demo b{color:#fff}
+.d-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.82rem}.d-cd{color:#8C90A0;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.bento{grid-template-columns:1fr}.bt.w2{grid-column:auto}}
+.bento.rv .bt{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.bento.rv.on .bt{opacity:1;transform:none}
+.bento.rv.on .bt:hover{transform:translateY(-4px)}
+.bento.rv.on .bt:nth-child(2){transition-delay:.05s}.bento.rv.on .bt:nth-child(3){transition-delay:.1s}.bento.rv.on .bt:nth-child(4){transition-delay:.15s}.bento.rv.on .bt:nth-child(5){transition-delay:.2s}.bento.rv.on .bt:nth-child(n+6){transition-delay:.25s}
+@media(prefers-reduced-motion:reduce){.bento.rv .bt{opacity:1!important;transform:none!important}}
+/* lb */
+.d-lb{justify-content:flex-start}
+.lb{position:relative;height:116px}
+.lb-r{position:absolute;left:0;right:0;top:0;height:25px;display:grid;grid-template-columns:18px 86px 1fr 74px;align-items:center;gap:10px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.lb-r .n{font-weight:800;color:#6E7383}.lb-r.first .n{color:#F0631A}
+.lb-r .u{color:#E9EAEE;font-weight:600}
+.lb-r .bar{height:8px;border-radius:4px;background:#232634;overflow:hidden}.lb-r .bar i{display:block;height:100%;border-radius:4px;background:#5A5E70;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.lb-r.first .bar i{background:linear-gradient(90deg,#F0631A,#FFB07A)}
+.lb-r .v{text-align:right;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;border-radius:4px;padding:0 3px}
+.lb-r.tick .v{animation:tick 1s ease}
+/* discord */
+.d-discord{align-items:center;gap:12px}
+.dc-btn{display:flex;align-items:center;gap:8px;border:0;border-radius:8px;background:#5865F2;color:#fff;font:600 .85rem Archivo,sans-serif;padding:10px 16px;transition:transform .15s,opacity .4s,max-height .4s;pointer-events:none}
+.dc-btn svg{width:18px}
+.dc-btn.press{transform:scale(.94)}
+.d-discord.in .dc-btn{opacity:0;max-height:0;padding:0;margin:0}
+.dc-prof{display:none;align-items:center;gap:10px;width:100%;max-width:300px;background:#1A1C27;border:1px solid #262935;border-radius:10px;padding:10px 12px}
+.d-discord.in .dc-prof{display:flex;animation:fadeup .5s cubic-bezier(.2,.8,.2,1)}
+.dc-prof .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#5865F2,#C04BFF);display:grid;place-items:center;color:#fff;font-weight:800}
+.dc-prof small{display:block;color:#8C90A0;font-size:.72rem}
+.dc-prof .coins{margin-left:auto;display:flex;align-items:center;gap:6px}.dc-prof .coins i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE7A6,#E9A93A)}
+.dc-toast{opacity:0;transform:translateY(6px);transition:.35s;color:#9FE3BE;font-weight:700}.dc-toast.on{opacity:1;transform:none}
+/* rank */
+.rk-head{display:flex;align-items:center;gap:10px;transition:transform .3s}.rk-head.pop{transform:scale(1.06)}
+.rk-badge{width:30px;height:30px;border-radius:8px;transform:rotate(45deg) scale(.8);transition:background .4s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.rk-head small{display:block;color:#8C90A0;font-size:.72rem}
+.rk-bar{height:10px;border-radius:5px;background:#232634;margin:14px 0 6px;overflow:hidden}.rk-bar i{display:block;height:100%;width:12%;border-radius:5px;transition:width 1.5s cubic-bezier(.4,0,.2,1)}
+.rk-lab{display:flex;justify-content:space-between;color:#8C90A0;font-variant-numeric:tabular-nums}.rk-w{color:#fff;font-weight:700}
+.rk-toast{margin-top:12px;background:#1A1C27;border-left:3px solid #3CCA7F;border-radius:6px;padding:7px 10px;opacity:0;transform:translateY(6px);transition:.35s}.rk-toast.on{opacity:1;transform:none}
+/* api */
+.d-api{flex-direction:row;align-items:center;gap:0}
+.ap{display:flex;flex-direction:column;gap:12px;flex:none;z-index:1}
+.ap-n{background:#1A1C27;border:1px solid #2C2F3D;border-radius:6px;padding:5px 9px;font-weight:600;color:#E9EAEE;font-size:.76rem}
+.ap-l{flex:1;height:118px;min-width:20px}.ap-l path{fill:none;stroke:#3A3D4D;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:4 6}
+.d-api.flow .ap-l path{stroke:#F0631A;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.ap-p{flex:none;width:52px;height:52px;border-radius:12px;background:#F0631A;color:#fff;display:grid;place-items:center;align-content:center;box-shadow:0 0 0 6px rgba(240,99,26,.15)}
+.ap-p svg{width:22px}.ap-p small{font-size:.6rem;font-weight:700;color:#fff;margin-top:-2px}
+.d-api.flow .ap-p{animation:glow 2s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 12px rgba(240,99,26,.08)}}
+.ap-s{flex:none;margin-left:14px;background:#fff;color:#121318;border-radius:6px;padding:7px 10px;font-weight:700;font-size:.76rem;position:relative}
+.ap-s::before{content:'';position:absolute;right:100%;top:50%;width:14px;height:1.6px;background:#F0631A}
+/* bot */
+.d-bot{justify-content:flex-start;padding:10px 14px}
+.bt-ch{color:#8C90A0;font-weight:700;margin-bottom:8px}.bt-ch span{margin-right:3px}
+.bt-feed{display:flex;flex-direction:column;gap:9px}
+.bt-m{display:flex;gap:10px;opacity:0;transform:translateY(10px);transition:.4s cubic-bezier(.2,.8,.2,1)}.bt-m.on{opacity:1;transform:none}
+.bt-av{flex:none;width:30px;height:30px;border-radius:50%;background:#F0631A;color:#fff;font-weight:800;display:grid;place-items:center}
+.bt-who{color:#fff;font-weight:700;font-size:.78rem}.bt-who em{font-style:normal;font-size:.6rem;background:#5865F2;border-radius:3px;padding:1px 4px;vertical-align:1px}.bt-who small{color:#6E7383;font-weight:500}
+.bt-m p{margin:1px 0 0;color:#C5C8D1;font-size:.8rem;line-height:1.4}
+/* admin */
+.d-admin{justify-content:space-between}
+.ad-s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ad-s span{background:#1A1C27;border:1px solid #262935;border-radius:8px;padding:7px 9px}
+.ad-s small{display:block;color:#8C90A0;font-size:.68rem}.ad-s b{font-variant-numeric:tabular-nums;font-size:.92rem}
+.ad-s .flag b{color:#F1706A}.ad-s .flag{animation:flag 2.4s infinite}@keyframes flag{50%{border-color:rgba(241,112,106,.6)}}
+.ad-c{width:100%;height:86px;margin-top:10px}.ad-c .ln{fill:none;stroke:#F0631A;stroke-width:2;vector-effect:non-scaling-stroke}.ad-c .ar{fill:url(#adg)}
+/* db */
+.d-db{justify-content:flex-start;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem}
+.db-h{display:flex;justify-content:space-between;color:#8C90A0;margin-bottom:8px}.db-h b{color:#3CCA7F;font-weight:600}
+.db-t{display:flex;flex-direction:column;gap:5px}
+.db-r{display:grid;grid-template-columns:64px 1fr auto;gap:8px;background:#161823;border-radius:5px;padding:5px 8px;opacity:0;transform:translateY(8px);transition:.35s}.db-r.on{opacity:1;transform:none}
+.db-r span:last-child{color:#fff}
+/* originals */
+.og{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.og-c{border-radius:8px;overflow:hidden;transition:transform .22s}.og-c.flip{transform:rotateY(90deg)}
+.og-c img{width:100%;aspect-ratio:1;object-fit:cover}
+/* seo */
+.se-q{display:flex;align-items:center;gap:8px;background:#fff;color:#121318;border-radius:20px;padding:8px 14px;font-size:.85rem;min-height:20px}
+.se-q svg{width:16px;color:#5A5F6B;flex:none}.se-cur{width:1.5px;height:15px;background:#121318;animation:blink 1s steps(1) infinite}
+.se-r{position:relative;margin-top:12px;background:#1A1C27;border-radius:8px;padding:9px 40px 9px 11px;opacity:0;transform:translateY(8px);transition:.4s cubic-bezier(.2,.8,.2,1)}.se-r.on{opacity:1;transform:none}
+.se-r small{display:block;color:#3CCA7F;font-size:.7rem}.se-r b{display:block;color:#8AB4F8;font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.se-r span{display:block;color:#8C90A0;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.se-r em{position:absolute;right:10px;top:10px;font-style:normal;font-weight:800;color:#F0631A}
+/* motion */
+.d-motion{flex-direction:row;align-items:center;gap:16px}
+.mo-ph{flex:none;width:62px;height:118px;border-radius:12px;border:3px solid #3A3D4D;padding:6px;background:#0A0B12}
+.mo-s{height:100%;display:flex;flex-direction:column;gap:6px}.mo-s i{display:block;height:28%;border-radius:5px;background:#262935}
+.d-motion.run .mo-s i{animation:mo 1.6s cubic-bezier(.5,0,.2,1) infinite}.d-motion.run .mo-s i:nth-child(1){background:#F0631A}
+.d-motion.run .mo-s i:nth-child(2){animation-delay:.12s}.d-motion.run .mo-s i:nth-child(3){animation-delay:.24s}
+@keyframes mo{0%,100%{transform:none}50%{transform:translateX(6px) scaleX(.85)}}
+.mo-m{flex:1}.mo-f{font-size:2.2rem;line-height:1;color:#3CCA7F!important;font-variant-numeric:tabular-nums}.mo-m small{display:block;color:#8C90A0;margin:4px 0 10px}
+.mo-g{display:flex;align-items:end;gap:3px;height:28px}.mo-g i{flex:1;background:#3CCA7F;border-radius:2px;height:85%;opacity:.8}
+.d-motion.run .mo-g i{animation:fb 1.2s ease-in-out infinite}
+.mo-g i:nth-child(3n){animation-delay:.2s}.mo-g i:nth-child(3n+1){animation-delay:.45s}
+@keyframes fb{50%{height:95%}}
+
 /* about */
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
 .about .big{font-size:1.35rem;line-height:1.55;color:var(--ink)}
@@ -451,17 +555,17 @@ footer .links{display:flex;gap:22px}
 
 <section id="services"><div class="wrap">
   <div class="rv sh"><h2>Everything your stream needs, in one place</h2><p>Pick what you need or take the full stack. All of it is already running on real streamer sites.</p></div>
-  <div class="rv svc">
-    <div class="key"><img class="ic" src="/ic-lb.webp" alt="" width="56" height="56" loading="lazy"><h3>Live leaderboards</h3><p>Monthly and weekly wager races with countdowns, podiums, prize tables and rollover. Updates itself from your casino partners.</p></div>
-    <div><img class="ic" src="/ic-api.webp" alt="" width="56" height="56" loading="lazy"><h3>Casino API integrations</h3><p>Stake, Thrill and more, connected through a secure server proxy. Your affiliate keys stay secret and never touch the page.</p></div>
-    <div><img class="ic" src="/ic-discord.webp" alt="" width="56" height="56" loading="lazy"><h3>Discord login and coin economy</h3><p>Viewers sign in with Discord, earn coins every day, link their casino accounts and cash out in crypto.</p></div>
-    <div><img class="ic" src="/ic-originals.webp" alt="" width="56" height="56" loading="lazy"><h3>Casino originals</h3><p>The six games above, running on your own coins, with RTP you control.</p></div>
-    <div><img class="ic" src="/ic-rankup.webp" alt="" width="56" height="56" loading="lazy"><h3>Automated rank-up rewards</h3><p>Players rank up the moment they hit a wager milestone. Rewards pay out and Discord roles update on their own.</p></div>
-    <div><img class="ic" src="/ic-db.webp" alt="" width="56" height="56" loading="lazy"><h3>Wager database</h3><p>Every wager stored in your own database, so history and rank-ups survive casino API limits and resets.</p></div>
-    <div><img class="ic" src="/ic-admin.webp" alt="" width="56" height="56" loading="lazy"><h3>All-in-one admin panel</h3><p>Users, payouts, vault, economy charts, alt and VPN flags and maintenance mode, all from one dashboard.</p></div>
-    <div><img class="ic" src="/ic-bot.webp" alt="" width="56" height="56" loading="lazy"><h3>WDK bot</h3><p>Connects your website, Discord and Kick and runs by itself: syncs roles, posts rewards and keeps the community in the loop.</p></div>
-    <div><img class="ic" src="/ic-seo.webp" alt="" width="56" height="56" loading="lazy"><h3>SEO and Google setup</h3><p>Search Console, sitemap, structured data and clean link previews, so people searching your name land on your site. I recently found and fixed a hidden setting that was keeping jammmyrewards.com out of Google.</p></div>
-    <div><img class="ic" src="/ic-motion.webp" alt="" width="56" height="56" loading="lazy"><h3>Motion websites</h3><p>Animated, mobile-first sites that stay smooth on cheap phones, so the first impression matches your stream.</p></div>
+  <div class="rv bento">
+    <article class="bt w2 key" data-demo="lb"><div class="demo" aria-hidden="true"><img src="/ic-lb.webp" alt="" width="56" height="56" loading="lazy"></div><h3>Live leaderboards</h3><p>Monthly and weekly wager races with countdowns, podiums, prize tables and rollover. Updates itself from your casino partners.</p></article>
+    <article class="bt" data-demo="discord"><div class="demo" aria-hidden="true"><img src="/ic-discord.webp" alt="" width="56" height="56" loading="lazy"></div><h3>Discord login and coins</h3><p>Viewers sign in with Discord, earn coins every day, link their casino accounts and cash out in crypto.</p></article>
+    <article class="bt" data-demo="rank"><div class="demo" aria-hidden="true"><img src="/ic-rankup.webp" alt="" width="56" height="56" loading="lazy"></div><h3>Automated rank-up rewards</h3><p>Players rank up the moment they hit a wager milestone. Rewards and Discord roles update on their own.</p></article>
+    <article class="bt" data-demo="api"><div class="demo" aria-hidden="true"><img src="/ic-api.webp" alt="" width="56" height="56" loading="lazy"></div><h3>Casino API integrations</h3><p>Stake, Thrill and more, through a secure server proxy. Your affiliate keys never touch the page.</p></article>
+    <article class="bt w2" data-demo="bot"><div class="demo" aria-hidden="true"><img src="/ic-bot.webp" alt="" width="56" height="56" loading="lazy"></div><h3>WDK bot</h3><p>Connects your website, Discord and Kick and runs by itself: syncs roles, posts rewards and keeps the community in the loop.</p></article>
+    <article class="bt" data-demo="admin"><div class="demo" aria-hidden="true"><img src="/ic-admin.webp" alt="" width="56" height="56" loading="lazy"></div><h3>All-in-one admin panel</h3><p>Users, payouts, vault, economy charts, alt and VPN flags and maintenance mode in one dashboard.</p></article>
+    <article class="bt" data-demo="db"><div class="demo" aria-hidden="true"><img src="/ic-db.webp" alt="" width="56" height="56" loading="lazy"></div><h3>Wager database</h3><p>Every wager stored in your own database, so history and rank-ups survive casino API limits and resets.</p></article>
+    <article class="bt" data-demo="orig"><div class="demo" aria-hidden="true"><img src="/ic-originals.webp" alt="" width="56" height="56" loading="lazy"></div><h3>Casino originals</h3><p>The six games above, running on your own coins, with RTP you control.</p></article>
+    <article class="bt" data-demo="seo"><div class="demo" aria-hidden="true"><img src="/ic-seo.webp" alt="" width="56" height="56" loading="lazy"></div><h3>SEO and Google setup</h3><p>Search Console, sitemap, structured data and clean link previews. I found and fixed a hidden setting that was keeping jammmyrewards.com out of Google.</p></article>
+    <article class="bt" data-demo="motion"><div class="demo" aria-hidden="true"><img src="/ic-motion.webp" alt="" width="56" height="56" loading="lazy"></div><h3>Motion websites</h3><p>Animated, mobile-first sites that stay smooth on cheap phones, so the first impression matches your stream.</p></article>
   </div>
   <div class="rv more"><h3>Also on the menu</h3><div class="tags">
     <span>Referral programs</span><span>Daily streaks</span><span>Weekly challenges</span><span>Tournaments</span><span>Player profiles</span><span>Hall of fame</span><span>Vouch feed</span><span>Lossback calculators</span><span>Bonus pages</span><span>Alt and VPN detection</span><span>Weekly staff reports</span><span>Kick stream alerts</span><span>Discord and X link previews</span><span>Your own domain and SSL</span>
@@ -594,5 +698,6 @@ footer .links{display:flex;gap:22px}
 })();
 </script>
 <script src="/games.js" defer></script>
+<script src="/services.js" defer></script>
 </body>
 </html>
