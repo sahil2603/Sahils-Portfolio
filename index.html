@@ -339,31 +339,72 @@ footer .links{display:flex;gap:22px}
 @media(max-width:1200px){.ring{transform:translate(calc(-50% + 20px + var(--px,0px)),calc(-50% + var(--py,0px)))}}
 @media(max-width:940px){.ovwrap{overflow:hidden;padding:70px 0}.ring{width:150%;transform:translate(-50%,-50%)}.ovwrap .ov{max-width:330px!important;margin:0 auto!important}}
 /* try it in your colours */
-.ov{--acc:#F0621A;background:radial-gradient(130% 55% at 50% -8%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 62%),radial-gradient(90% 50% at 50% 110%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),var(--ovbg,var(--night));border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);box-shadow:0 40px 70px -40px rgba(10,11,18,.6),0 30px 80px -50px var(--acc);transition:border-color .5s,background .5s}
+.ov{background:radial-gradient(130% 55% at 50% -8%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 62%),radial-gradient(90% 50% at 50% 110%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),var(--ovbg,var(--night));border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);box-shadow:0 40px 70px -40px rgba(10,11,18,.6),0 30px 80px -50px var(--acc);transition:border-color .5s,background .5s}
 .ov-pool strong{background:linear-gradient(180deg,#fff 35%,color-mix(in srgb,var(--acc) 70%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ov li:nth-child(1) .n{color:var(--acc)}
 .ov li:nth-child(1){background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 20%,transparent),transparent 75%);box-shadow:inset 3px 0 0 var(--acc)}
 .ov-live i{background:var(--acc)}.ov-live{color:color-mix(in srgb,var(--acc) 55%,#fff)}
 .ov.swap{animation:ovswap .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes ovswap{40%{transform:scale(.985)}}
-.tryit{position:relative;z-index:2;max-width:380px;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px;box-shadow:0 18px 40px -26px rgba(18,19,24,.45)}
-.tryit-l{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:9px}
-.tryit-row{display:flex;align-items:center;gap:12px}
-.sw{display:flex;gap:7px;flex:none}
-.sw button,.sw-any{width:28px;height:28px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);outline-offset:2px;transition:transform .2s}
-.sw button:hover,.sw-any:hover{transform:scale(1.12)}
+/* hero: phone with live notifications */
+.scene{--acc:#F0621A;position:relative;height:660px}
+.blob{position:absolute;left:50%;top:50px;width:480px;height:480px;margin-left:-240px;border-radius:50%;
+  background:radial-gradient(circle at 36% 32%,color-mix(in srgb,var(--acc) 55%,#fff),var(--acc) 56%,color-mix(in srgb,var(--acc) 72%,#000));transition:background .6s;animation:morph 9s ease-in-out infinite}
+@keyframes morph{50%{transform:scale(1.04) translateY(-6px)}}
+.phone{position:absolute;left:50%;top:0;width:292px;height:608px;margin-left:-146px;border-radius:46px;background:#0B0C14;padding:11px;z-index:1;
+  box-shadow:0 60px 90px -36px rgba(10,11,18,.75),inset 0 0 0 2px #2C2D36,inset 0 0 0 5px #0B0C14,inset 0 0 0 6px #22232B}
+.phone::before{content:'';position:absolute;top:22px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:14px;background:#000;z-index:3}
+.scr.ov{position:relative;height:100%;border-radius:36px;border:0;box-shadow:none;padding:54px 12px 0;overflow:hidden;
+  background:radial-gradient(110% 45% at 50% -5%,color-mix(in srgb,var(--acc) 42%,transparent),transparent 70%),var(--ovbg,#0A0B12)}
+.ph-nav{display:flex;justify-content:space-between;align-items:center;padding:0 6px}
+.ph-brand{color:#fff;font-weight:800;font-stretch:125%;letter-spacing:.08em;font-size:.82rem;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scr .ov-live{font-size:.7rem}
+.scr .ov-top{border:0;padding:16px 0 0;justify-content:center}
+.scr .ov-top b{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--acc) 60%,#fff);font-weight:700}
+.scr .ov-pool{flex-direction:column;align-items:center;gap:4px;padding:4px 0 14px}
+.scr .ov-pool strong{font-size:2.35rem}
+.scr .ov-pool span{font-size:.72rem;text-align:center}
+.scr ol{padding:0}
+.scr li{grid-template-columns:16px 28px 1fr auto;gap:9px;padding:8px 8px;border-radius:10px}
+.scr li .n{font-size:.85rem}
+.scr li .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.72rem}
+.scr li .u{font-size:.84rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scr li .w{font-size:.86rem}.scr li .w small{font-size:.66rem}
+.scr li:nth-child(1){border-radius:10px}
+.scr .ov-cap{border:0;padding:10px 6px 0;font-size:.68rem;line-height:1.4;text-align:center}
+.ph-tab{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-around;background:#15161F;border-radius:20px;padding:11px 6px;font-size:.66rem;color:#8C90A0;font-weight:600}
+.ph-tab .on{color:#fff}
+.nt{position:absolute;z-index:2;display:flex;align-items:center;gap:11px;background:#fff;border-radius:14px;padding:10px 15px 10px 10px;box-shadow:0 22px 44px -18px rgba(10,11,18,.5),0 0 0 1px rgba(10,11,18,.04);
+  font-size:.84rem;color:var(--ink);line-height:1.3;max-width:250px;transform:translate(var(--nx,0),var(--ny,0));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.nt .tx{transition:opacity .25s,transform .25s}
+.nt b{display:block;font-weight:700;white-space:nowrap}.nt small{display:block;color:var(--muted);font-size:.74rem}
+.nt .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.nt.swap .tx{opacity:0;transform:translateY(6px)}
+.nt.ping{animation:ping .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ping{40%{scale:1.06}}
+.n1{right:-60px;top:-6px}.n2{right:-58px;top:318px}.n3{left:-56px;top:470px}.n4{left:-34px;top:150px}
+.tryit{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:100%;
+  background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 8px 7px 16px;box-shadow:0 16px 34px -22px rgba(10,11,18,.55)}
+.tryit-l{font-size:.82rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.sw{display:flex;gap:6px;flex:none}
+.sw button,.sw-any{width:24px;height:24px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);transition:transform .2s}
+.sw button:hover,.sw-any:hover{transform:scale(1.14)}
 .sw button[aria-checked=true],.sw-any.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
 .sw-any{position:relative;background:conic-gradient(#ff4d4d,#ffcf33,#3ccb7f,#33b5ff,#a259ff,#ff4dd2,#ff4d4d)}
 .sw-any input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .sw-any:focus-within{outline:3px solid var(--orange)}
-.tryit-name{flex:1;min-width:0;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:500 .92rem inherit;font-family:inherit;color:var(--ink);background:#F6F7F9}
+.tryit-name{width:120px;height:32px;border:1px solid var(--line);border-radius:20px;padding:0 12px;font:500 .84rem Archivo,sans-serif;color:var(--ink);background:#F4F5F7}
 .tryit-name:focus{outline:2px solid var(--orange);outline-offset:1px;background:#fff}
-.tryit-cta{display:block;max-height:0;overflow:hidden;opacity:0;font-size:.88rem;font-weight:600;color:var(--orange-d);text-decoration:none;transition:max-height .35s,opacity .35s,margin .35s}
-.tryit.used .tryit-cta{max-height:30px;opacity:1;margin-top:10px}
+.tryit-cta{position:absolute;left:0;right:0;top:calc(100% + 10px);text-align:center;font-size:.86rem;font-weight:600;color:var(--orange-d);text-decoration:none;opacity:0;transform:translateY(-4px);transition:.3s;pointer-events:none}
+.tryit.used .tryit-cta{opacity:1;transform:none;pointer-events:auto}
 .tryit-cta:hover{text-decoration:underline}
-@media(min-width:941px){.hero{padding-top:44px}.ovwrap{padding-top:10px}}
-@media(max-width:940px){.tryit{max-width:330px;margin:14px auto 0}}
-@media(max-width:400px){.tryit-row{flex-wrap:wrap}.tryit-name{flex-basis:100%}}
+.ov.swap{animation:ovswap .5s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:1200px){.n1{right:-20px}.n2{right:-24px}.n3{left:-24px}.n4{left:-10px}}
+@media(max-width:940px){.scene{height:640px;max-width:460px;margin:0 auto;width:100%}.n1{right:-6px}.n2{right:-10px}.n3{left:-10px}.n4{left:-6px}}
+@media(max-width:520px){.scene{height:600px}.phone{transform:scale(.88);transform-origin:50% 0}.nt{max-width:200px;font-size:.76rem;padding:8px 12px 8px 8px}.nt .ic{width:28px;height:28px}
+  .n2,.n4{display:none}.n1{right:-8px;top:-14px}.n3{left:-8px;top:440px}.blob{width:340px;height:340px;margin-left:-170px;top:90px}
+  .tryit{bottom:6px;padding:7px 10px}.tryit-l{display:none}.tryit-name{width:104px}}
+@media(prefers-reduced-motion:reduce){.blob{animation:none}}
 /* leaderboard reorder */
 .ov ol{position:relative}
 .ov li{transition:transform .6s cubic-bezier(.2,.8,.2,1),background .4s}
@@ -537,22 +578,28 @@ footer .links{display:flex;gap:22px}
     </div>
     <p class="note in" style="--d:.65s">You see your homepage before you pay anything. <b>Open for new projects.</b></p>
   </div>
-  <div class="ovwrap in" style="--d:.3s"><img class="ring" src="/hero-ring.webp" alt="" width="760" height="760" aria-hidden="true">
-  <aside class="ov" aria-label="Example of a live leaderboard">
-    <div class="ov-top"><b>Monthly race</b><span class="ov-live"><i></i>Live</span></div>
-    <div class="ov-pool"><strong class="num">$75,000</strong><span id="cd" class="num">ends in 7d 7h</span></div>
-    <ol id="lbRows">
-      <li><span class="n">1</span><span class="u">Dr*****ke</span><span class="w num" data-w="412880">$412,880<small>wins $25,000</small></span></li>
-      <li><span class="n">2</span><span class="u">Ja*****ty</span><span class="w num" data-w="318450">$318,450<small>wins $15,000</small></span></li>
-      <li><span class="n">3</span><span class="u">Mo*****x7</span><span class="w num" data-w="244120">$244,120<small>wins $10,000</small></span></li>
-      <li><span class="n">4</span><span class="u">Sp****in</span><span class="w num" data-w="190300">$190,300<small>wins $7,500</small></span></li>
-      <li><span class="n">5</span><span class="u">Kr*****ed</span><span class="w num" data-w="152775">$152,775<small>wins $5,000</small></span></li>
-    </ol>
-    <p class="ov-cap" id="ovEvent">Sample data. On your site, wagers come straight from the casino's API.</p>
-  </aside>
-  <div class="tryit">
-    <span class="tryit-l">Try it in your colours</span>
-    <div class="tryit-row">
+  <div class="scene in" style="--d:.3s">
+    <div class="blob" aria-hidden="true"></div>
+    <div class="phone"><div class="scr ov" role="img" aria-label="Example of a live leaderboard on a phone">
+      <div class="ph-nav"><b class="ph-brand">NOVA</b><span class="ov-live"><i></i>Live</span></div>
+      <div class="ov-top"><b>Monthly race</b></div>
+      <div class="ov-pool"><strong class="num">$75,000</strong><span id="cd" class="num">ends in 7d 7h</span></div>
+      <ol id="lbRows">
+      <li><span class="n">1</span><span class="av" style="background:#F0621A">D</span><span class="u">Dr*****ke</span><span class="w num" data-w="412880">$412,880<small>wins $25,000</small></span></li>
+      <li><span class="n">2</span><span class="av" style="background:#5865F2">J</span><span class="u">Ja*****ty</span><span class="w num" data-w="318450">$318,450<small>wins $15,000</small></span></li>
+      <li><span class="n">3</span><span class="av" style="background:#22C79A">M</span><span class="u">Mo*****x7</span><span class="w num" data-w="244120">$244,120<small>wins $10,000</small></span></li>
+      <li><span class="n">4</span><span class="av" style="background:#C04BFF">S</span><span class="u">Sp****in</span><span class="w num" data-w="190300">$190,300<small>wins $7,500</small></span></li>
+      <li><span class="n">5</span><span class="av" style="background:#E94B6A">K</span><span class="u">Kr*****ed</span><span class="w num" data-w="152775">$152,775<small>wins $5,000</small></span></li>
+      </ol>
+      <p class="ov-cap" id="ovEvent">Sample data. On your site, wagers come straight from the casino's API.</p>
+      <div class="ph-tab"><span class="on">Race</span><span>Games</span><span>Rewards</span><span>Profile</span></div>
+    </div></div>
+    <div class="nt n1" aria-hidden="true"><span class="ic" style="background:#5865F2">D</span><span class="tx"><b>Viewer91 ranked up to Gold</b><small>Discord role updated</small></span></div>
+    <div class="nt n2" aria-hidden="true"><span class="ic" style="background:#E9A93A">+</span><span class="tx"><b>+250 coins</b><small>Daily reward</small></span></div>
+    <div class="nt n3" aria-hidden="true"><span class="ic" style="background:#53FC18;color:#0B0C14">K</span><span class="tx"><b>Stream is live on Kick</b><small>Race multiplier on</small></span></div>
+    <div class="nt n4" aria-hidden="true"><span class="ic" style="background:#22C79A">$</span><span class="tx"><b>Payout sent</b><small>$120 to Lu****ky</small></span></div>
+    <div class="tryit">
+      <span class="tryit-l">Try your colours</span>
       <div class="sw" role="radiogroup" aria-label="Leaderboard colours">
         <button type="button" role="radio" aria-checked="true" data-acc="#F0621A" data-bg="#0A0B12" style="--c:#F0621A" title="Sahil Builds orange" aria-label="Orange"></button>
         <button type="button" role="radio" aria-checked="false" data-acc="#F6C343" data-bg="#140B0B" style="--c:#F6C343" title="Jake's gold" aria-label="Gold, like Jake Rewards"></button>
@@ -560,10 +607,10 @@ footer .links{display:flex;gap:22px}
         <button type="button" role="radio" aria-checked="false" data-acc="#2F6BFF" data-bg="#04060F" style="--c:#2F6BFF" title="Mada's blue" aria-label="Blue, like LIQD × MADA"></button>
         <label class="sw-any" title="Pick any colour"><input type="color" value="#22C79A" aria-label="Pick any colour"></label>
       </div>
-      <input class="tryit-name" type="text" maxlength="18" placeholder="Your stream name" aria-label="Your stream name" autocomplete="off" spellcheck="false">
+      <input class="tryit-name" type="text" maxlength="14" placeholder="Stream name" aria-label="Your stream name" autocomplete="off" spellcheck="false">
+      <a class="tryit-cta" href="https://discord.com/users/436003903818170368" target="_blank" rel="noopener">Like it? Get this on your own site <span class="arrow">→</span></a>
     </div>
-    <a class="tryit-cta" href="https://discord.com/users/436003903818170368" target="_blank" rel="noopener">Like it? Get this on your own site <span class="arrow">→</span></a>
-  </div></div>
+  </div>
 </div></div>
 
 <div class="proof"><div class="wrap">
@@ -791,15 +838,15 @@ footer .links{display:flex;gap:22px}
       busy=false}
     new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)run()},{threshold:.5}).observe(dm)})();
   /* try it in your colours */
-  (function(){var ov=document.querySelector('.ov'),box=document.querySelector('.tryit');if(!ov||!box)return;
-    var title=ov.querySelector('.ov-top b'),btns=[].slice.call(box.querySelectorAll('.sw button')),any=box.querySelector('.sw-any'),pk=any.querySelector('input'),nm=box.querySelector('.tryit-name');
+  (function(){var ov=document.querySelector('.scr.ov'),box=document.querySelector('.tryit'),scene=document.querySelector('.scene');if(!ov||!box)return;
+    var title=ov.querySelector('.ov-top b'),brand=ov.querySelector('.ph-brand'),btns=[].slice.call(box.querySelectorAll('.sw button')),any=box.querySelector('.sw-any'),pk=any.querySelector('input'),nm=box.querySelector('.tryit-name');
     function hex(h){h=h.replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
     function darkBg(a){var c=hex(a),d=[7,8,13];return 'rgb('+d.map(function(v,i){return Math.round(v*.9+c[i]*.07)}).join(',')+')'}
-    function apply(acc,bg){ov.style.setProperty('--acc',acc);ov.style.setProperty('--ovbg',bg);box.classList.add('used');
+    function apply(acc,bg){scene.style.setProperty('--acc',acc);ov.style.setProperty('--ovbg',bg);box.classList.add('used');
       if(!RM){ov.classList.remove('swap');void ov.offsetWidth;ov.classList.add('swap')}}
     btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(o){o.setAttribute('aria-checked',o===b)});any.classList.remove('on');apply(b.dataset.acc,b.dataset.bg)})});
     pk.addEventListener('input',function(){btns.forEach(function(o){o.setAttribute('aria-checked','false')});any.classList.add('on');apply(pk.value,darkBg(pk.value))});
-    nm.addEventListener('input',function(){var v=nm.value.trim();title.textContent=v?v+(/s$/i.test(v)?"'":"'s")+' monthly race':'Monthly race';if(v)box.classList.add('used')});
+    nm.addEventListener('input',function(){var v=nm.value.trim();title.textContent=v?v+(/s$/i.test(v)?"'":"'s")+' monthly race':'Monthly race';brand.textContent=v?v.toUpperCase():'NOVA';if(v)box.classList.add('used')});
   })();
   /* case-study clips play only while on screen */
   if(!RM){var vio=new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target;
@@ -834,15 +881,26 @@ footer .links{display:flex;gap:22px}
     setVal(li,v+boost); setTimeout(resort,350);
   },1900);
 
+  /* hero notifications take turns showing new events */
+  (function(){var nts=[].slice.call(document.querySelectorAll('.nt')),sets=[
+    [['Viewer91 ranked up to Gold','Discord role updated'],['Kr*****ed hit Platinum','Discord role updated'],['Lu****ky joined with Discord','Account linked']],
+    [['+250 coins','Daily reward'],['+1,000 coins','Weekly challenge done'],['+500 coins','7 day streak bonus']],
+    [['Stream is live on Kick','Race multiplier on'],['Bonus hunt starting','Live on Kick now'],['Giveaway on stream','10 winners tonight']],
+    [['Payout sent','$120 to Lu****ky'],['Payout sent','$75 to Sp****in'],['Payout sent','$250 to Mo*****x7']]],k=0,step=[0,0,0,0];
+    setInterval(function(){var i=k++%nts.length,n=nts[i];if(!n||n.offsetParent===null)return;step[i]=(step[i]+1)%3;var m=sets[i][step[i]];
+      n.classList.add('swap');setTimeout(function(){n.querySelector('b').textContent=m[0];n.querySelector('small').textContent=m[1];n.classList.remove('swap');
+        n.classList.remove('ping');void n.offsetWidth;n.classList.add('ping')},260)},2400)})();
+
   if(!FINE) return;
-  /* hero art parallax */
-  var ring=document.querySelector('.ring'), hero=document.querySelector('.hero');
-  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();ring.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*-24+'px');ring.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*-18+'px')});
-  hero.addEventListener('pointerleave',function(){ring.style.setProperty('--px','0px');ring.style.setProperty('--py','0px')});
+  /* hero: notifications drift with the pointer */
+  var hero=document.querySelector('.hero'),nts=[].slice.call(document.querySelectorAll('.nt'));
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    nts.forEach(function(n,i){var k=(i%2?1:-1)*(10+i*3);n.style.setProperty('--nx',x*k+'px');n.style.setProperty('--ny',y*k*.7+'px')})});
+  hero.addEventListener('pointerleave',function(){nts.forEach(function(n){n.style.setProperty('--nx','0px');n.style.setProperty('--ny','0px')})});
   /* 3D tilt on screenshots, games and the leaderboard */
-  document.querySelectorAll('.browser,.game,.ov,.send').forEach(function(el){
+  document.querySelectorAll('.browser,.game,.phone,.send').forEach(function(el){
     el.classList.add('tilt'); var g=document.createElement('span'); g.className='glare'; el.appendChild(g);
-    var k=el.classList.contains('browser')?5:el.classList.contains('ov')?4:7;
+    var k=el.classList.contains('browser')?5:el.classList.contains('phone')?5:7;
     el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       el.classList.add('hov');el.style.transform='perspective(1000px) rotateX('+((.5-y)*k)+'deg) rotateY('+((x-.5)*k*1.3)+'deg) translateY(-4px)';el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%')});
     el.addEventListener('pointerleave',function(){el.classList.remove('hov');el.style.transform=''});
