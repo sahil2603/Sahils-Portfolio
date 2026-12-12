@@ -347,7 +347,7 @@ footer .links{display:flex;gap:22px}
 .ov.swap{animation:ovswap .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes ovswap{40%{transform:scale(.985)}}
 /* hero: phone with live notifications */
-.scene{--acc:#F0621A;position:relative;height:660px}
+.hscene{--acc:#F0621A;position:relative;height:660px}
 .blob{position:absolute;left:50%;top:50px;width:480px;height:480px;margin-left:-240px;border-radius:50%;
   background:radial-gradient(circle at 36% 32%,color-mix(in srgb,var(--acc) 55%,#fff),var(--acc) 56%,color-mix(in srgb,var(--acc) 72%,#000));transition:background .6s;animation:morph 9s ease-in-out infinite}
 @keyframes morph{50%{transform:scale(1.04) translateY(-6px)}}
@@ -400,8 +400,8 @@ footer .links{display:flex;gap:22px}
 .tryit-cta:hover{text-decoration:underline}
 .ov.swap{animation:ovswap .5s cubic-bezier(.2,.8,.2,1)}
 @media(max-width:1200px){.n1{right:-20px}.n2{right:-24px}.n3{left:-24px}.n4{left:-10px}}
-@media(max-width:940px){.scene{height:640px;max-width:460px;margin:0 auto;width:100%}.n1{right:-6px}.n2{right:-10px}.n3{left:-10px}.n4{left:-6px}}
-@media(max-width:520px){.scene{height:600px}.hphone{transform:scale(.88);transform-origin:50% 0}.nt{max-width:200px;font-size:.76rem;padding:8px 12px 8px 8px}.nt .ic{width:28px;height:28px}
+@media(max-width:940px){.hscene{height:640px;max-width:460px;margin:0 auto;width:100%}.n1{right:-6px}.n2{right:-10px}.n3{left:-10px}.n4{left:-6px}}
+@media(max-width:520px){.hscene{height:600px}.hphone{transform:scale(.88);transform-origin:50% 0}.nt{max-width:200px;font-size:.76rem;padding:8px 12px 8px 8px}.nt .ic{width:28px;height:28px}
   .n2,.n4{display:none}.n1{right:-8px;top:-14px}.n3{left:-8px;top:440px}.blob{width:340px;height:340px;margin-left:-170px;top:90px}
   .tryit{bottom:6px;padding:7px 10px}.tryit-l{display:none}.tryit-name{width:104px}}
 @media(prefers-reduced-motion:reduce){.blob{animation:none}}
@@ -578,7 +578,7 @@ footer .links{display:flex;gap:22px}
     </div>
     <p class="note in" style="--d:.65s">You see your homepage before you pay anything. <b>Open for new projects.</b></p>
   </div>
-  <div class="scene in" style="--d:.3s">
+  <div class="hscene in" style="--d:.3s">
     <div class="blob" aria-hidden="true"></div>
     <div class="hphone"><div class="scr ov" role="img" aria-label="Example of a live leaderboard on a phone">
       <div class="ph-nav"><b class="ph-brand">NOVA</b><span class="ov-live"><i></i>Live</span></div>
@@ -838,7 +838,7 @@ footer .links{display:flex;gap:22px}
       busy=false}
     new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)run()},{threshold:.5}).observe(dm)})();
   /* try it in your colours */
-  (function(){var ov=document.querySelector('.scr.ov'),box=document.querySelector('.tryit'),scene=document.querySelector('.scene');if(!ov||!box)return;
+  (function(){var ov=document.querySelector('.scr.ov'),box=document.querySelector('.tryit'),scene=document.querySelector('.hscene');if(!ov||!box)return;
     var title=ov.querySelector('.ov-top b'),brand=ov.querySelector('.ph-brand'),btns=[].slice.call(box.querySelectorAll('.sw button')),any=box.querySelector('.sw-any'),pk=any.querySelector('input'),nm=box.querySelector('.tryit-name');
     function hex(h){h=h.replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
     function darkBg(a){var c=hex(a),d=[7,8,13];return 'rgb('+d.map(function(v,i){return Math.round(v*.9+c[i]*.07)}).join(',')+')'}
