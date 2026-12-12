@@ -5,7 +5,7 @@
   function h(tag,cls,html,p){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(p)p.appendChild(e);return e}
   function fmt(n){return '$'+Math.round(n).toLocaleString('en-US')}
   function count(el,from,to,ms,f){f=f||fmt;var t0=performance.now();return new Promise(function(res){(function s(now){var p=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=f(from+(to-from)*e);if(p<1)requestAnimationFrame(s);else res()})(t0)})}
-  var NAMES=['dr*****ke','ja*****ty','mo*****x7','sp****in','kr*****ed','vi*****91','lu****ky','ne*****on'];
+  var NAMES=['Dr*****ke','Ja*****ty','Mo*****x7','Sp****in','Kr*****ed','Vi*****91','Lu****ky','Ne*****on'];
 
   var D={};
 
@@ -30,7 +30,7 @@
   D.discord=function(el){
     var btn=h('button','dc-btn','<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4.6A18 18 0 0 0 15.6 3l-.6 1.1a16 16 0 0 0-6 0L8.4 3A18 18 0 0 0 4 4.6C1.2 8.8.5 12.9.8 17a18 18 0 0 0 5.4 2.7l1.2-1.9c-.7-.2-1.3-.6-1.9-1l.5-.4a12.7 12.7 0 0 0 11 0l.5.4-1.9 1 1.2 1.9a18 18 0 0 0 5.4-2.7c.4-4.7-.7-8.8-2.9-12.4zM8.5 14.6c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.9 2.2-1.9 2.2z"/></svg>Login with Discord',el);
     btn.tabIndex=-1;btn.setAttribute('aria-hidden','true');
-    var prof=h('div','dc-prof','<span class="av">V</span><span><b>viewer91</b><small>Silver · day 12 streak</small></span><span class="coins"><i></i><b class="c">1,240</b></span>',el),
+    var prof=h('div','dc-prof','<span class="av">V</span><span><b>Viewer91</b><small>Silver · day 12 streak</small></span><span class="coins"><i></i><b class="c">1,240</b></span>',el),
         toast=h('div','dc-toast','+250 daily coins',el),c=prof.querySelector('.c'),bal=1240;
     return async function(alive){while(alive()){
       el.classList.remove('in');btn.classList.remove('press');toast.classList.remove('on');await sleep(700);
@@ -52,7 +52,7 @@
       toast.classList.remove('on');fill.style.transition='none';fill.style.width='12%';void fill.offsetWidth;fill.style.transition='';
       await sleep(400);fill.style.width='100%';
       await count(lab.querySelector('.rk-w'),t*25000,(t+1)*25000,1500);
-      var nb=tiers[t+1];toast.innerHTML='<b>viewer91</b> ranked up to <b style="color:'+nb[1]+'">'+nb[0]+'</b> · reward sent';
+      var nb=tiers[t+1];toast.innerHTML='<b>Viewer91</b> ranked up to <b style="color:'+nb[1]+'">'+nb[0]+'</b> · reward sent';
       t=t+1>=tiers.length-1?0:t+1;head.classList.add('pop');set();toast.classList.add('on');
       await sleep(400);head.classList.remove('pop');await sleep(1800)}};
   };
@@ -69,8 +69,8 @@
   /* WDK bot posting into a Discord channel */
   D.bot=function(el){
     h('div','bt-ch','<span>#</span>rewards',el);var feed=h('div','bt-feed',null,el);
-    var msgs=[['🏆','Leaderboard updated: <b>kr*****ed</b> moved up to #2'],['🎁','<b>sp****in</b> claimed the Gold rank reward'],['🔴','<b>Stream is live on Kick</b>, race multiplier on for 2h'],
-      ['💸','Payout sent: <b>$120</b> to <b>lu****ky</b>'],['⚡','Role synced: <b>vi*****91</b> is now Platinum'],['📊','Weekly staff report posted to #mods']];
+    var msgs=[['🏆','Leaderboard updated: <b>Kr*****ed</b> moved up to #2'],['🎁','<b>Sp****in</b> claimed the Gold rank reward'],['🔴','<b>Stream is live on Kick</b>, race multiplier on for 2h'],
+      ['💸','Payout sent: <b>$120</b> to <b>Lu****ky</b>'],['⚡','Role synced: <b>Vi*****91</b> is now Platinum'],['📊','Weekly staff report posted to #mods']];
     var i=0;
     function add(){var m=msgs[i++%msgs.length],r=h('div','bt-m','<span class="bt-av">W</span><div><span class="bt-who">WDK BOT <em>APP</em> <small>now</small></span><p><span class="e">'+m[0]+'</span> '+m[1]+'</p></div>',feed);
       requestAnimationFrame(function(){r.classList.add('on')});while(feed.children.length>3)feed.removeChild(feed.firstChild)}
