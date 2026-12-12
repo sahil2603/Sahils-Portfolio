@@ -95,7 +95,7 @@ header.top.sc{border-color:var(--line)}
 .ov li .w{text-align:right;color:#fff;font-weight:700;border-radius:4px;padding:0 4px}
 .ov li .w small{display:block;color:#8C90A0;font-weight:500;font-size:.78rem}
 .ov li .w.tick{animation:tick 1s ease}
-@keyframes tick{0%{background:rgba(240,98,26,.35)}100%{background:transparent}}
+@keyframes tick{0%{background:color-mix(in srgb,var(--acc,#F0621A) 38%,transparent)}100%{background:transparent}}
 .ov li:nth-child(1){animation-delay:.15s}.ov li:nth-child(2){animation-delay:.25s}.ov li:nth-child(3){animation-delay:.35s}.ov li:nth-child(4){animation-delay:.45s}.ov li:nth-child(5){animation-delay:.55s}
 @keyframes rowin{from{opacity:0;transform:translateY(8px)}}
 .ov-cap{padding:12px 20px 16px;border-top:1px solid var(--nline);font-size:.82rem;color:#8C90A0}
@@ -120,6 +120,7 @@ section{padding:110px 0 0}
 .browser{border-radius:10px;overflow:hidden;background:#1b1c22;box-shadow:0 30px 60px -32px rgba(18,19,24,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .browser .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#26272e}
 .browser .bar i{width:9px;height:9px;border-radius:50%;background:#4a4b55}
+.browser video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#111}
 .browser .bar span{margin-left:12px;font-size:.75rem;color:#a7a9b4}
 .phone{position:absolute;right:-14px;bottom:0;width:23%;border-radius:18px;overflow:hidden;border:5px solid #1b1c22;box-shadow:0 20px 40px -18px rgba(18,19,24,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .case:hover .browser{transform:translateY(-4px)}
@@ -145,6 +146,12 @@ section{padding:110px 0 0}
 .game img{width:100%;aspect-ratio:560/365;object-fit:cover;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .game:hover img{transform:scale(1.04)}
 .game div{padding:16px 18px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--nline)}
+.game{position:relative}
+.game .scene{position:relative;display:block;aspect-ratio:560/365;overflow:hidden;background:#181A25}
+.game .scene-svg{display:block;width:100%;height:100%}
+.game .scene::after{content:'';position:absolute;top:12px;left:12px;width:8px;height:8px;border-radius:50%;background:#3CCB7F;box-shadow:0 0 0 0 rgba(60,203,127,.6);opacity:0;transition:opacity .2s}
+.game.playing .scene::after{opacity:1;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(60,203,127,.55)}100%{box-shadow:0 0 0 10px rgba(60,203,127,0)}}
 .game h3{color:#fff;font-size:1.15rem}
 .game p{color:#A3A7B3;font-size:.92rem;margin-top:4px}
 .game .rtp{flex:none;font-size:.8rem;font-weight:700;color:var(--orange)}
@@ -226,6 +233,32 @@ footer .links{display:flex;gap:22px}
 @keyframes floaty{50%{translate:0 -10px;rotate:1.5deg}}
 @media(max-width:1200px){.ring{transform:translate(calc(-50% + 20px + var(--px,0px)),calc(-50% + var(--py,0px)))}}
 @media(max-width:940px){.ovwrap{overflow:hidden;padding:70px 0}.ring{width:150%;transform:translate(-50%,-50%)}.ovwrap .ov{max-width:330px!important;margin:0 auto!important}}
+/* try it in your colours */
+.ov{--acc:#F0621A;background:radial-gradient(130% 55% at 50% -8%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 62%),radial-gradient(90% 50% at 50% 110%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),var(--ovbg,var(--night));border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);box-shadow:0 40px 70px -40px rgba(10,11,18,.6),0 30px 80px -50px var(--acc);transition:border-color .5s,background .5s}
+.ov-pool strong{background:linear-gradient(180deg,#fff 35%,color-mix(in srgb,var(--acc) 70%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov li:nth-child(1) .n{color:var(--acc)}
+.ov li:nth-child(1){background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 20%,transparent),transparent 75%);box-shadow:inset 3px 0 0 var(--acc)}
+.ov-live i{background:var(--acc)}.ov-live{color:color-mix(in srgb,var(--acc) 55%,#fff)}
+.ov.swap{animation:ovswap .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes ovswap{40%{transform:scale(.985)}}
+.tryit{position:relative;z-index:2;max-width:380px;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px;box-shadow:0 18px 40px -26px rgba(18,19,24,.45)}
+.tryit-l{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:9px}
+.tryit-row{display:flex;align-items:center;gap:12px}
+.sw{display:flex;gap:7px;flex:none}
+.sw button,.sw-any{width:28px;height:28px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);outline-offset:2px;transition:transform .2s}
+.sw button:hover,.sw-any:hover{transform:scale(1.12)}
+.sw button[aria-checked=true],.sw-any.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.sw-any{position:relative;background:conic-gradient(#ff4d4d,#ffcf33,#3ccb7f,#33b5ff,#a259ff,#ff4dd2,#ff4d4d)}
+.sw-any input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.sw-any:focus-within{outline:3px solid var(--orange)}
+.tryit-name{flex:1;min-width:0;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:500 .92rem inherit;font-family:inherit;color:var(--ink);background:#F6F7F9}
+.tryit-name:focus{outline:2px solid var(--orange);outline-offset:1px;background:#fff}
+.tryit-cta{display:block;max-height:0;overflow:hidden;opacity:0;font-size:.88rem;font-weight:600;color:var(--orange-d);text-decoration:none;transition:max-height .35s,opacity .35s,margin .35s}
+.tryit.used .tryit-cta{max-height:30px;opacity:1;margin-top:10px}
+.tryit-cta:hover{text-decoration:underline}
+@media(min-width:941px){.hero{padding-top:44px}.ovwrap{padding-top:10px}}
+@media(max-width:940px){.tryit{max-width:330px;margin:14px auto 0}}
+@media(max-width:400px){.tryit-row{flex-wrap:wrap}.tryit-name{flex-basis:100%}}
 /* leaderboard reorder */
 .ov ol{position:relative}
 .ov li{transition:transform .6s cubic-bezier(.2,.8,.2,1),background .4s}
@@ -313,7 +346,21 @@ footer .links{display:flex;gap:22px}
       <li><span class="n">5</span><span class="u">kr*****ed</span><span class="w num" data-w="152775">$152,775<small>wins $5,000</small></span></li>
     </ol>
     <p class="ov-cap" id="ovEvent">Sample data. On your site, wagers come straight from the casino's API.</p>
-  </aside></div>
+  </aside>
+  <div class="tryit">
+    <span class="tryit-l">Try it in your colours</span>
+    <div class="tryit-row">
+      <div class="sw" role="radiogroup" aria-label="Leaderboard colours">
+        <button type="button" role="radio" aria-checked="true" data-acc="#F0621A" data-bg="#0A0B12" style="--c:#F0621A" title="Sahil Builds orange" aria-label="Orange"></button>
+        <button type="button" role="radio" aria-checked="false" data-acc="#F6C343" data-bg="#140B0B" style="--c:#F6C343" title="Jake's gold" aria-label="Gold, like Jake Rewards"></button>
+        <button type="button" role="radio" aria-checked="false" data-acc="#C04BFF" data-bg="#0F0A1C" style="--c:#C04BFF" title="Jammmy's purple" aria-label="Purple, like Jammmy Rewards"></button>
+        <button type="button" role="radio" aria-checked="false" data-acc="#2F6BFF" data-bg="#04060F" style="--c:#2F6BFF" title="Mada's blue" aria-label="Blue, like LIQD × MADA"></button>
+        <label class="sw-any" title="Pick any colour"><input type="color" value="#22C79A" aria-label="Pick any colour"></label>
+      </div>
+      <input class="tryit-name" type="text" maxlength="18" placeholder="Your stream name" aria-label="Your stream name" autocomplete="off" spellcheck="false">
+    </div>
+    <a class="tryit-cta" href="https://discord.com/users/436003903818170368" target="_blank" rel="noopener">Like it? Get this on your own site <span class="arrow">→</span></a>
+  </div></div>
 </div></div>
 
 <div class="proof"><div class="wrap">
@@ -330,7 +377,7 @@ footer .links{display:flex;gap:22px}
 
   <article class="rv case">
     <div class="shots">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>jakerewards.com</span></div><img src="/jake-desktop.webp" alt="Jake Rewards homepage" width="1200" height="750" loading="lazy"></div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>jakerewards.com</span></div><video class="clip" muted loop playsinline preload="none" poster="/clip-jake.webp" width="1440" height="900" aria-label="Jake Rewards homepage, scrolling"><source src="/clip-jake.mp4" type="video/mp4"></video></div>
       <img class="phone" src="/jake-mobile.webp" alt="Jake Rewards on a phone" width="390" height="844" loading="lazy">
     </div>
     <div>
@@ -349,7 +396,7 @@ footer .links{display:flex;gap:22px}
 
   <article class="rv case flip">
     <div class="shots">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>jammmyrewards.com</span></div><img src="/jammy-desktop.webp" alt="Jammmy Rewards homepage" width="1200" height="750" loading="lazy"></div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>jammmyrewards.com</span></div><video class="clip" muted loop playsinline preload="none" poster="/clip-jammy.webp" width="1440" height="900" aria-label="Jammmy Rewards homepage, scrolling"><source src="/clip-jammy.mp4" type="video/mp4"></video></div>
       <img class="phone" src="/jammy-mobile.webp" alt="Jammmy Rewards on a phone" width="390" height="844" loading="lazy">
     </div>
     <div>
@@ -368,7 +415,7 @@ footer .links{display:flex;gap:22px}
 
   <article class="rv case">
     <div class="shots">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>liqd.vip</span></div><img src="/liqd-desktop.webp" alt="LIQD × MADA race site homepage" width="1200" height="750" loading="lazy"></div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>liqd.vip</span></div><video class="clip" muted loop playsinline preload="none" poster="/clip-liqd.webp" width="1440" height="900" aria-label="LIQD × MADA race site homepage, scrolling"><source src="/clip-liqd.mp4" type="video/mp4"></video></div>
       <img class="phone" src="/liqd-mobile.webp" alt="LIQD × MADA on a phone" width="390" height="844" loading="lazy">
     </div>
     <div>
@@ -392,12 +439,12 @@ footer .links{display:flex;gap:22px}
     <a class="btn primary" href="/originals">Play the demo <span class="arrow">→</span></a>
   </div>
   <div class="rv games">
-    <a class="game" href="/originals#blackjack"><img src="/game-blackjack.webp" alt="" width="560" height="365" loading="lazy"><div><span><h3>Blackjack</h3><p>Perfect Pairs and 21+3 side bets</p></span><span class="rtp">RTP up to 99.6%</span></div></a>
-    <a class="game" href="/originals#mines"><img src="/game-mines.webp" alt="" width="560" height="365" loading="lazy"><div><span><h3>Mines</h3><p>Collect gems, cash out before a mine</p></span><span class="rtp">RTP 98%</span></div></a>
-    <a class="game" href="/originals#plinko"><img src="/game-plinko.webp" alt="" width="560" height="365" loading="lazy"><div><span><h3>Plinko</h3><p>Edge multipliers up to 1,000×</p></span><span class="rtp">RTP 98%</span></div></a>
-    <a class="game" href="/originals#hilo"><img src="/game-hilo.webp" alt="" width="560" height="365" loading="lazy"><div><span><h3>HiLo</h3><p>Build a streak, cash out any time</p></span><span class="rtp">RTP 98%</span></div></a>
-    <a class="game" href="/originals#keno"><img src="/game-keno.webp" alt="" width="560" height="365" loading="lazy"><div><span><h3>Keno</h3><p>Pick up to 10, three risk levels</p></span><span class="rtp">RTP about 98%</span></div></a>
-    <a class="game" href="/originals#dice"><img src="/game-dice.webp" alt="" width="560" height="365" loading="lazy"><div><span><h3>Dice</h3><p>From safe 1.1× rolls to 49× long shots</p></span><span class="rtp">RTP 99%</span></div></a>
+    <a class="game" data-game="blackjack" href="/originals#blackjack"><img src="/game-blackjack.webp" alt="" width="560" height="365" loading="lazy"><div><span><h3>Blackjack</h3><p>Perfect Pairs and 21+3 side bets</p></span><span class="rtp">RTP up to 99.6%</span></div></a>
+    <a class="game" data-game="mines" href="/originals#mines"><img src="/game-mines.webp" alt="" width="560" height="365" loading="lazy"><div><span><h3>Mines</h3><p>Collect gems, cash out before a mine</p></span><span class="rtp">RTP 98%</span></div></a>
+    <a class="game" data-game="plinko" href="/originals#plinko"><img src="/game-plinko.webp" alt="" width="560" height="365" loading="lazy"><div><span><h3>Plinko</h3><p>Edge multipliers up to 1,000×</p></span><span class="rtp">RTP 98%</span></div></a>
+    <a class="game" data-game="hilo" href="/originals#hilo"><img src="/game-hilo.webp" alt="" width="560" height="365" loading="lazy"><div><span><h3>HiLo</h3><p>Build a streak, cash out any time</p></span><span class="rtp">RTP 98%</span></div></a>
+    <a class="game" data-game="keno" href="/originals#keno"><img src="/game-keno.webp" alt="" width="560" height="365" loading="lazy"><div><span><h3>Keno</h3><p>Pick up to 10, three risk levels</p></span><span class="rtp">RTP about 98%</span></div></a>
+    <a class="game" data-game="dice" href="/originals#dice"><img src="/game-dice.webp" alt="" width="560" height="365" loading="lazy"><div><span><h3>Dice</h3><p>From safe 1.1× rolls to 49× long shots</p></span><span class="rtp">RTP 99%</span></div></a>
   </div>
   <div class="orig-foot"><span><b>Your coins</b>, your limits and daily caps</span><span><b>One balance</b> across every game</span><span><b>Provably fair</b> seeds on every round</span></div>
 </div></div>
@@ -482,6 +529,21 @@ footer .links{display:flex;gap:22px}
   document.querySelectorAll('.rv,.count').forEach(function(el){ if(RM) el.classList.add('on'); else io.observe(el); });
   function countUp(el){var to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now();
     (function f(t){var p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+  /* try it in your colours */
+  (function(){var ov=document.querySelector('.ov'),box=document.querySelector('.tryit');if(!ov||!box)return;
+    var title=ov.querySelector('.ov-top b'),btns=[].slice.call(box.querySelectorAll('.sw button')),any=box.querySelector('.sw-any'),pk=any.querySelector('input'),nm=box.querySelector('.tryit-name');
+    function hex(h){h=h.replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
+    function darkBg(a){var c=hex(a),d=[7,8,13];return 'rgb('+d.map(function(v,i){return Math.round(v*.9+c[i]*.07)}).join(',')+')'}
+    function apply(acc,bg){ov.style.setProperty('--acc',acc);ov.style.setProperty('--ovbg',bg);box.classList.add('used');
+      if(!RM){ov.classList.remove('swap');void ov.offsetWidth;ov.classList.add('swap')}}
+    btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(o){o.setAttribute('aria-checked',o===b)});any.classList.remove('on');apply(b.dataset.acc,b.dataset.bg)})});
+    pk.addEventListener('input',function(){btns.forEach(function(o){o.setAttribute('aria-checked','false')});any.classList.add('on');apply(pk.value,darkBg(pk.value))});
+    nm.addEventListener('input',function(){var v=nm.value.trim();title.textContent=v?v+(/s$/i.test(v)?"'":"'s")+' monthly race':'Monthly race';if(v)box.classList.add('used')});
+  })();
+  /* case-study clips play only while on screen */
+  if(!RM){var vio=new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target;
+    if(x.isIntersecting){if(v.preload!=='auto'){v.preload='auto';v.load()}var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})},{threshold:.35});
+    document.querySelectorAll('video.clip').forEach(function(v){vio.observe(v)});}
   if(RM) return;
 
   /* live leaderboard: wagers climb, players overtake, rows slide */
@@ -531,5 +593,6 @@ footer .links{display:flex;gap:22px}
   });
 })();
 </script>
+<script src="/games.js" defer></script>
 </body>
 </html>
