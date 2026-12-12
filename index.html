@@ -306,9 +306,9 @@ section{padding:110px 0 0}
 .send ul{list-style:none;margin:22px 0 0;padding:20px 0 0;border-top:1px solid var(--nline);display:grid;gap:8px;font-size:.95rem;color:#A3A7B3}
 .send ul li::before{content:'✓';color:#3CCB7F;font-weight:700;margin-right:10px}
 @media(max-width:860px){.cta .wrap{grid-template-columns:1fr}}
-footer{background:var(--night);color:#8C8F9A;border-top:1px solid var(--nline)}
+footer{background:var(--paper);color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;padding-block:28px;font-size:.92rem}
-footer a{text-decoration:none}footer a:hover{color:#fff}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 footer .links{display:flex;gap:22px}
 
 
@@ -413,6 +413,78 @@ footer .links{display:flex;gap:22px}
 .send:hover{border-color:var(--orange)}
 .case .facts dd{transition:color .2s}
 .case .facts div:hover dd{color:var(--orange-d)}
+/* process timeline */
+.proc{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.proc-h{position:sticky;top:110px}
+.tl{position:relative;list-style:none;margin:0;padding:0 0 0 64px}
+.tl::before,.tl-fill{content:'';position:absolute;left:19px;top:20px;width:2px;border-radius:2px}
+.tl::before{bottom:20px;background:var(--line)}
+.tl-fill{height:calc((100% - 40px) * var(--p,0));background:linear-gradient(var(--orange),#FF9A5C);box-shadow:0 0 12px rgba(240,98,26,.45)}
+.tl li{position:relative;padding:4px 0 34px}
+.tl li:last-of-type{padding-bottom:0}
+.tl-n{position:absolute;left:-64px;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--line);font-weight:800;font-stretch:120%;font-size:.85rem;color:var(--muted);z-index:1;transition:background .35s,border-color .35s,color .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tl h3{color:var(--muted);transition:color .35s;margin-bottom:4px}
+.tl p{color:#9AA0AC;transition:color .35s}
+.tl li.on .tl-n{background:var(--orange);border-color:var(--orange);color:#fff;transform:scale(1.08)}
+.tl li.on h3{color:var(--ink)}.tl li.on p{color:var(--muted)}
+@media(max-width:860px){.proc{grid-template-columns:1fr;gap:30px}.proc-h{position:static}}
+/* about card */
+.dcard{display:block;position:relative;margin-top:30px;max-width:320px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.dcard:hover{transform:translateY(-4px);box-shadow:0 24px 44px -28px rgba(18,19,24,.5)}
+.dc-ban{display:block;height:64px;background:linear-gradient(120deg,#F0621A,#FF9A5C 55%,#5865F2)}
+.dc-av{position:absolute;left:18px;top:30px;width:66px;height:66px;border-radius:50%;background:#121318;color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.6rem;border:5px solid var(--card)}
+.dc-av i{position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#3CCB7F;border:4px solid var(--card)}
+.dc-body{display:block;padding:40px 18px 18px}
+.dc-body b{display:block;font-size:1.15rem}
+.dc-body small{display:block;color:var(--muted);font-size:.85rem;margin-bottom:12px}
+.dc-st,.dc-time{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--body)}
+.dc-st i{width:8px;height:8px;border-radius:50%;background:#3CCB7F;animation:blink 1.6s infinite}
+.dc-time{color:var(--muted);margin-top:4px;padding-left:16px;font-variant-numeric:tabular-nums}
+.dc-go{display:block;margin-top:14px;font-weight:700;color:var(--orange-d);font-size:.92rem}
+/* contact dm */
+.dm{margin-top:40px;max-width:430px;background:#12131B;border:1px solid var(--nline);border-radius:12px;overflow:hidden;font-size:.92rem}
+.dm-top{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--nline);color:#fff;font-weight:700}
+.dm-at{color:#8C90A0}.dm-top small{margin-left:auto;color:#6E7383;font-weight:500;font-size:.75rem}
+.dm-body{padding:14px 16px 16px;min-height:178px}
+.dm-m{display:flex;gap:12px;margin-bottom:14px;opacity:0;transform:translateY(6px);transition:.35s}
+.dm-m.on{opacity:1;transform:none}
+.dm-av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:#5865F2}
+.dm-m.me .dm-av{background:var(--orange)}
+.dm-m b{color:#fff;font-size:.88rem}
+.dm-m p{margin:2px 0 0;color:#D3D5DC;font-size:.92rem;line-height:1.45;max-width:none}
+.dm-m p.typing::after{content:'';display:inline-block;width:2px;height:1em;background:#D3D5DC;vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+.dm-typing{display:flex;align-items:center;gap:4px;height:18px;color:#8C90A0;font-size:.78rem;opacity:0;transition:opacity .25s}
+.dm-typing.on{opacity:1}
+.dm-typing i{width:6px;height:6px;border-radius:50%;background:#8C90A0;animation:dots 1s infinite}
+.dm-typing i:nth-child(2){animation-delay:.15s}.dm-typing i:nth-child(3){animation-delay:.3s}
+.dm-typing span{margin-left:6px}
+@keyframes dots{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+/* mobile menu */
+.menu-b{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;position:relative;flex:none}
+.menu-b i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.menu-b i:first-child{top:16px}.menu-b i:last-child{top:23px}
+.menu-b[aria-expanded=true] i:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-b[aria-expanded=true] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mnav{display:none}
+@media(max-width:860px){.menu-b{display:block}.nav{gap:10px}
+  .mnav{display:grid;max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.2,.8,.2,1);background:var(--paper)}
+  .mnav.open{max-height:420px;border-bottom:1px solid var(--line)}
+  .mnav a{padding:14px 24px;text-decoration:none;color:var(--ink);font-weight:600;font-size:1.1rem;border-top:1px solid var(--line)}
+  .mnav a:active{background:var(--card)}}
+/* proof ticker on phones */
+.proof .pt-clone{display:none}
+.proof .pt{display:contents}
+@media(max-width:700px){
+  .proof .wrap{flex-wrap:nowrap;overflow:hidden;padding-inline:0;gap:0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .proof .pt{display:flex;flex:none;gap:30px;padding-right:30px;align-items:center;white-space:nowrap;animation:tick-x 22s linear infinite}
+  .proof .pt-clone{display:flex}
+  .proof .wrap:hover .pt{animation-play-state:paused}}
+@keyframes tick-x{to{transform:translateX(-100%)}}
+/* dark sections as rounded panels */
+.orig,.cta{margin-inline:16px;border-radius:28px;overflow:hidden}
+.cta{margin-bottom:16px}
+@media(max-width:600px){.orig,.cta{margin-inline:8px;border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.proof .pt{animation:none}.proof .wrap{overflow-x:auto}}
+
 @media(prefers-reduced-motion:reduce){.split i,.in,.rv,.games.rv .game,.svc.rv>div,.steps.rv li{opacity:1!important;transform:none!important}.steps li::after{transform:none}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -425,7 +497,10 @@ footer .links{display:flex;gap:22px}
   <a class="brand" href="/"><img src="/logo.webp" alt="" width="38" height="28">Sahil Builds</a>
   <nav aria-label="Main"><a href="#work">Work</a><a href="#originals">Originals</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <a class="btn primary" href="https://discord.com/users/436003903818170368" target="_blank" rel="noopener">Get a free demo</a>
-</div></header>
+  <button class="menu-b" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i></button>
+</div>
+<nav class="mnav" id="mnav" aria-label="Mobile"><a href="#work">Work</a><a href="#originals">Originals</a><a href="#services">Services</a><a href="#about">About</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+</header>
 
 <main>
 <div class="hero"><div class="wrap">
@@ -573,7 +648,17 @@ footer .links{display:flex;gap:22px}
 </div></section>
 
 <section id="about"><div class="wrap about rv">
-  <h2>Who's building it</h2>
+  <div>
+    <h2>Who's building it</h2>
+    <a class="dcard" href="https://discord.com/users/436003903818170368" target="_blank" rel="noopener">
+      <span class="dc-ban"></span>
+      <span class="dc-av">S<i></i></span>
+      <span class="dc-body"><b>Sahil</b><small>sahil2603 · Discord</small>
+        <span class="dc-st"><i></i>Open for new projects</span>
+        <span class="dc-time"><span id="istNow">--:--</span> in New Delhi</span>
+        <span class="dc-go">Message me <span class="arrow">→</span></span></span>
+    </a>
+  </div>
   <div>
     <p class="big">I'm Sahil, a developer from New Delhi. I build every site myself, from the design and the games to the server, the database and the Discord bot.</p>
     <p>No agency and no hand-offs. You talk to me directly on Discord, and I keep looking after your site after launch.</p>
@@ -585,15 +670,16 @@ footer .links{display:flex;gap:22px}
   </div>
 </div></section>
 
-<section id="process"><div class="wrap">
-  <div class="rv sh"><h2>You see it before you pay</h2><p>A fixed price, a private preview the whole way, and changes handled in Discord.</p></div>
-  <ol class="rv steps">
-    <li><h3>Free demo</h3><p>A homepage in your branding with your real casino codes.</p></li>
-    <li><h3>Plan and price</h3><p>Every page and feature agreed up front. 50% to start, 50% at launch.</p></li>
-    <li><h3>Build</h3><p>A private preview link you can check any time.</p></li>
-    <li><h3>Connect</h3><p>Casinos, Discord login and database wired in, with keys kept secret.</p></li>
-    <li><h3>Launch</h3><p>Your domain, SSL, analytics and Google setup, tested on real phones.</p></li>
-    <li><h3>Ongoing care</h3><p>Updates and new features without breaking what works.</p></li>
+<section id="process"><div class="wrap proc">
+  <div class="rv sh proc-h"><h2>You see it before you pay</h2><p>A fixed price, a private preview the whole way, and changes handled in Discord.</p></div>
+  <ol class="tl" id="tl">
+    <li><span class="tl-n">01</span><h3>Free demo</h3><p>A homepage in your branding with your real casino codes.</p></li>
+    <li><span class="tl-n">02</span><h3>Plan and price</h3><p>Every page and feature agreed up front. 50% to start, 50% at launch.</p></li>
+    <li><span class="tl-n">03</span><h3>Build</h3><p>A private preview link you can check any time.</p></li>
+    <li><span class="tl-n">04</span><h3>Connect</h3><p>Casinos, Discord login and database wired in, with keys kept secret.</p></li>
+    <li><span class="tl-n">05</span><h3>Launch</h3><p>Your domain, SSL, analytics and Google setup, tested on real phones.</p></li>
+    <li><span class="tl-n">06</span><h3>Ongoing care</h3><p>Updates and new features without breaking what works.</p></li>
+    <span class="tl-fill" aria-hidden="true"></span>
   </ol>
 </div></section>
 </main>
@@ -603,6 +689,14 @@ footer .links{display:flex;gap:22px}
     <h2>Be the next stream with a home.</h2>
     <p>Message me on Discord and I'll build your homepage demo for free, usually within a few days.</p>
     <a class="btn primary" href="https://discord.com/users/436003903818170368" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0015.4 3l-.6 1.3a18 18 0 00-5.6 0L8.6 3a19.6 19.6 0 00-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 006 3l1.3-2.1a12.7 12.7 0 01-2-1l.5-.4a14 14 0 0011.9 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 006-3c.4-5.2-.7-9.8-3.5-13.7zM8.3 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4zm7.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>Message sahil2603 on Discord</a>
+    <div class="dm" id="dm" aria-hidden="true">
+      <div class="dm-top"><span class="dm-at">@</span>sahil2603<small>Example chat</small></div>
+      <div class="dm-body">
+        <div class="dm-m you"><span class="dm-av">Y</span><div><b>you</b><p class="dm-t" data-text="hey! I stream on Kick, can I get a demo for my site?"></p></div></div>
+        <div class="dm-m me"><span class="dm-av">S</span><div><b>sahil2603</b><p class="dm-t" data-text="For sure. Send your stream link, logo and casino codes and I'll have your homepage demo ready in a few days."></p></div></div>
+        <div class="dm-typing"><i></i><i></i><i></i><span></span></div>
+      </div>
+    </div>
   </div>
   <div class="side"><img class="plane" src="/cta-plane.webp" alt="" width="900" height="506" loading="lazy">
   <div class="send">
@@ -633,6 +727,39 @@ footer .links{display:flex;gap:22px}
   document.querySelectorAll('.rv,.count').forEach(function(el){ if(RM) el.classList.add('on'); else io.observe(el); });
   function countUp(el){var to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now();
     (function f(t){var p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+  /* mobile menu */
+  (function(){var b=document.querySelector('.menu-b'),m=document.getElementById('mnav');if(!b)return;
+    function set(o){b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)}
+    b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+    m.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
+    addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();
+  /* proof strip becomes a ticker on phones */
+  (function(){var w=document.querySelector('.proof .wrap');if(!w)return;var t=document.createElement('div');t.className='pt';
+    while(w.firstChild)t.appendChild(w.firstChild);w.appendChild(t);var c=t.cloneNode(true);c.className='pt pt-clone';c.setAttribute('aria-hidden','true');
+    c.querySelectorAll('a').forEach(function(a){a.tabIndex=-1});c.querySelectorAll('.count').forEach(function(x){x.classList.remove('count')});w.appendChild(c)})();
+  /* local time on the about card */
+  (function(){var el=document.getElementById('istNow');if(!el)return;
+    function up(){el.textContent=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'})}up();setInterval(up,30000)})();
+  /* process timeline fills as you scroll */
+  (function(){var tl=document.getElementById('tl');if(!tl)return;var lis=[].slice.call(tl.querySelectorAll('li'));
+    if(RM){tl.style.setProperty('--p',1);lis.forEach(function(l){l.classList.add('on')});return}
+    var raf=0;function up(){raf=0;var r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.62-r.top-20)/(r.height-40)));
+      tl.style.setProperty('--p',p.toFixed(4));var y=r.top+20+(r.height-40)*p;
+      lis.forEach(function(l){var n=l.querySelector('.tl-n').getBoundingClientRect();l.classList.toggle('on',n.top+n.height/2<=y+2)})}
+    addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up()})();
+  /* contact: example chat types itself once it is on screen */
+  (function(){var dm=document.getElementById('dm');if(!dm)return;var ms=[].slice.call(dm.querySelectorAll('.dm-m')),ty=dm.querySelector('.dm-typing');
+    function sl(t){return new Promise(function(r){setTimeout(r,t)})}
+    if(RM){ms.forEach(function(m){m.classList.add('on');var p=m.querySelector('.dm-t');p.textContent=p.dataset.text});return}
+    async function type(p,speed){p.classList.add('typing');var s=p.dataset.text;for(var i=1;i<=s.length;i++){p.textContent=s.slice(0,i);await sl(speed+Math.random()*speed)}p.classList.remove('typing')}
+    var vis=false,busy=false;
+    async function run(){if(busy)return;busy=true;
+      while(vis){ms.forEach(function(m){m.classList.remove('on');m.querySelector('.dm-t').textContent=''});await sl(400);
+        ms[0].classList.add('on');await type(ms[0].querySelector('.dm-t'),28);await sl(500);
+        ty.querySelector('span').textContent='sahil2603 is typing…';ty.classList.add('on');await sl(1500);ty.classList.remove('on');
+        ms[1].classList.add('on');await type(ms[1].querySelector('.dm-t'),12);await sl(6000)}
+      busy=false}
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)run()},{threshold:.5}).observe(dm)})();
   /* try it in your colours */
   (function(){var ov=document.querySelector('.ov'),box=document.querySelector('.tryit');if(!ov||!box)return;
     var title=ov.querySelector('.ov-top b'),btns=[].slice.call(box.querySelectorAll('.sw button')),any=box.querySelector('.sw-any'),pk=any.querySelector('input'),nm=box.querySelector('.tryit-name');
