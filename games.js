@@ -226,7 +226,7 @@
       c.start=function(){c.active=true;card.classList.add('playing');if(c.running)return;c.running=true;
         (async function(){try{while(c.active){await c.g.round()}}finally{c.running=false;card.classList.remove('playing')}})()};
       c.stop=function(){c.active=false};
-      c.once=function(){if(c.running)return;c.running=true;card.classList.add('playing');c.g.round().finally(function(){c.running=false;if(!c.active)card.classList.remove('playing')})};
+      c.once=function(){if(c.running)return;c.running=true;card.classList.add('playing');c.g.round().finally(function(){c.running=false;if(c.active)c.start();else card.classList.remove('playing')})};
       return c});
     if(RM)return;
     if(FINE){
