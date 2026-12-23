@@ -121,6 +121,15 @@ section{padding:110px 0 0}
 .browser .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#26272e}
 .browser .bar i{width:9px;height:9px;border-radius:50%;background:#4a4b55}
 .browser video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#111}
+.jb{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:24px;align-items:stretch;padding-bottom:84px}
+.jb-c{background:#12131b;color:#C5C8D1;border-radius:14px;padding:18px 20px 20px;font-size:.95rem;line-height:1.45}
+.jb-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.jb-h b{border-radius:6px;padding:4px 10px;font-size:.88rem}.jb-h small{color:#9599a8}
+.jb-k{background:#53fc18;color:#0b0e0f}.jb-d{background:#5865f2;color:#fff}
+.jb-c p{margin:0 0 9px}.jb-c p b{color:#fff;margin-right:5px}.jb-c .me b{color:#ff9a5c}
+.jb-b{display:inline-block;background:#5865f2;color:#fff;border-radius:6px;padding:7px 14px;font-weight:600;font-size:.88rem;margin:0 0 16px}
+.jb .facts{margin-top:0}.jb-t .btn{margin-top:4px}
+@media(max-width:1040px){.jb{grid-template-columns:1fr 1fr}.jb-t{grid-column:1/-1}}
+@media(max-width:640px){.jb{grid-template-columns:1fr}.jb-c{min-height:0}}
 .browser .still{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .browser .bar span{margin-left:12px;font-size:.75rem;color:#a7a9b4}
 .phone{position:absolute;right:-14px;bottom:0;width:23%;border-radius:18px;overflow:hidden;border:5px solid #1b1c22;box-shadow:0 20px 40px -18px rgba(18,19,24,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -703,6 +712,34 @@ footer .links{display:flex;gap:22px}
   </article>
 </div></section>
 
+<section id="bot"><div class="wrap">
+  <div class="rv sh"><h2>One bot for Kick, Discord and your website</h2><p>I built this for Jammmy, and it runs 24/7. Viewers do something on one platform, and it counts on all three.</p></div>
+  <div class="rv jb">
+    <div class="jb-c" role="img" aria-label="Example Kick chat: a viewer types !claim and !sr Sweet Bonanza, and the bot answers">
+      <div class="jb-h"><b class="jb-k">Kick chat</b><small>Example</small></div>
+      <p><b>Vi*****91</b> !claim</p><p class="me"><b>Jammmy Bot</b> 10 coins added to your account</p>
+      <p><b>Kr*****ed</b> !sr Sweet Bonanza</p><p class="me"><b>Jammmy Bot</b> Request sent to the streamer</p>
+      <p><b>Lu****ky</b> !guess 1450</p><p class="me"><b>Jammmy Bot</b> Guess saved, good luck</p>
+    </div>
+    <div class="jb-c dc" role="img" aria-label="Example Discord channel: a live announcement with a claim button and a giveaway">
+      <div class="jb-h"><b class="jb-d">Discord</b><small>Example</small></div>
+      <p class="me"><b>Jammmy Bot</b> We're live on Kick</p><span class="jb-b">Claim 5 coins</span>
+      <p class="me"><b>Jammmy Bot</b> Giveaway: 3 winners, 100 coins each</p><span class="jb-b">Enter</span>
+      <p class="me"><b>Jammmy Bot</b> New YouTube video is up</p>
+    </div>
+    <div class="jb-t">
+      <dl class="facts">
+        <dt>Kick</dt><dd>Chat commands, coin drops, slot requests, guessing games, thanks for follows and subs</dd>
+        <dt>Discord</dt><dd>Live alerts, giveaways, rank roles, invite rewards, upload alerts</dd>
+        <dt>Safety</dt><dd>Weekly coin budget, spam filter, warnings about new or alt-looking accounts</dd>
+        <dt>Control</dt><dd>Switched on and off from the website's admin panel</dd>
+        <dt>Hosting</dt><dd>About $5 a month on Railway for the Discord side</dd>
+      </dl>
+      <a class="btn primary" href="https://discord.com/users/436003903818170368" target="_blank" rel="noopener">Ask about a bot <span class="arrow">→</span></a>
+    </div>
+  </div>
+</div></section>
+
 <div class="orig" id="originals"><div class="wrap">
   <div class="rv orig-head">
     <div class="rv sh"><h2>Casino originals you can play right now</h2><p>Six games I build into streamer sites. Your viewers play with your site's coins, and every result can be checked with provably fair seeds.</p></div>
@@ -726,7 +763,7 @@ footer .links{display:flex;gap:22px}
     <article class="bt" data-demo="discord"><div class="demo" aria-hidden="true"><img src="/ic-discord.webp" alt="" width="56" height="56" loading="lazy"></div><h3>Discord login and coins</h3><p>Viewers sign in with Discord, earn coins every day, link their casino accounts and cash out in crypto.</p></article>
     <article class="bt" data-demo="rank"><div class="demo" aria-hidden="true"><img src="/ic-rankup.webp" alt="" width="56" height="56" loading="lazy"></div><h3>Automated rank-up rewards</h3><p>Players rank up the moment they hit a wager milestone. Rewards and Discord roles update on their own.</p></article>
     <article class="bt" data-demo="api"><div class="demo" aria-hidden="true"><img src="/ic-api.webp" alt="" width="56" height="56" loading="lazy"></div><h3>Casino API integrations</h3><p>Stake, Thrill and more, through a secure server proxy. Your affiliate keys never touch the page.</p></article>
-    <article class="bt w2" data-demo="bot"><div class="demo" aria-hidden="true"><img src="/ic-bot.webp" alt="" width="56" height="56" loading="lazy"></div><h3>WDK bot</h3><p>Connects your website, Discord and Kick and runs by itself: syncs roles, posts rewards and keeps the community in the loop.</p></article>
+    <article class="bt w2" data-demo="bot"><div class="demo" aria-hidden="true"><img src="/ic-bot.webp" alt="" width="56" height="56" loading="lazy"></div><h3>WDK bot</h3><p>Connects your website, Discord and Kick and runs by itself: syncs roles, posts rewards and keeps the community in the loop. <a href="#bot">See the one I built for Jammmy</a>.</p></article>
     <article class="bt" data-demo="admin"><div class="demo" aria-hidden="true"><img src="/ic-admin.webp" alt="" width="56" height="56" loading="lazy"></div><h3>All-in-one admin panel</h3><p>Users, payouts, vault, economy charts, alt and VPN flags and maintenance mode in one dashboard.</p></article>
     <article class="bt" data-demo="db"><div class="demo" aria-hidden="true"><img src="/ic-db.webp" alt="" width="56" height="56" loading="lazy"></div><h3>Wager database</h3><p>Every wager stored in your own database, so history and rank-ups survive casino API limits and resets.</p></article>
     <article class="bt" data-demo="orig"><div class="demo" aria-hidden="true"><img src="/ic-originals.webp" alt="" width="56" height="56" loading="lazy"></div><h3>Casino originals</h3><p>The six games above, running on your own coins, with RTP you control.</p></article>
