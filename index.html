@@ -465,6 +465,56 @@ footer .links{display:flex;gap:22px}
 .send:hover{border-color:var(--orange)}
 .case .facts dd{transition:color .2s}
 .case .facts div:hover dd{color:var(--orange-d)}
+/* already have a site */
+.have{display:grid;gap:84px}
+.hv{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.hv.flip{grid-template-columns:1.15fr .85fr}
+.hv h3{font-size:clamp(1.5rem,2.4vw,1.95rem);line-height:1.12;font-weight:800;font-stretch:112%}
+.hv-t p{margin-top:14px;color:var(--muted);font-size:1.08rem}
+.hv-t ul{list-style:none;margin:20px 0 28px;padding:0;display:grid;gap:9px}
+.hv-t li{padding-left:28px;position:relative}
+.hv-t li::before{content:'✓';position:absolute;left:0;color:var(--live);font-weight:700}
+.rq{background:#12131B;border-radius:16px;overflow:hidden;color:#D3D5DC;box-shadow:0 34px 60px -40px rgba(18,19,24,.7)}
+.rq-h{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--nline);color:#fff;font-weight:700}
+.rq-h small{color:#9095A5;font-weight:500;font-size:.8rem}
+.rq-r{display:flex;align-items:center;gap:14px;padding:17px 22px;border-bottom:1px solid #1C1F29;font-size:1rem;line-height:1.35}
+.rq-r:last-child{border:0}
+.rq-c{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #3A3E4D;display:grid;place-items:center;transition:background .35s,border-color .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.rq-c svg{width:13px;height:13px;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .35s .12s}
+.rq-r b{flex:1;min-width:0;font-weight:500;color:#E9EAEE}
+.rq-s{flex:none;width:82px;text-align:center;padding:4px 0;border-radius:6px;font-size:.82rem;font-weight:700;background:#222531;color:#A3A7B3;transition:background .3s,color .3s}
+.rq-r.go .rq-c{border-color:var(--orange)}
+.rq-r.go .rq-s{background:rgba(240,98,26,.18);color:#FF9A5C}
+.rq-r.ok .rq-c{background:#1F9D5B;border-color:#1F9D5B;transform:scale(1.08)}
+.rq-r.ok .rq-c svg{stroke-dashoffset:0}
+.rq-r.ok .rq-s{background:rgba(60,203,127,.16);color:#5FDC98}
+.ba{--x:50%;position:relative;height:380px;border-radius:16px;overflow:hidden;box-shadow:0 34px 60px -40px rgba(18,19,24,.7);touch-action:pan-y}
+.ba-s{position:absolute;inset:0;padding:22px 26px}
+.ba-old{background:#fff;color:#222;font:400 .95rem/1.5 Georgia,'Times New Roman',serif}
+.ba-old .o-n{font-size:1.35rem;font-weight:700;text-align:center;border-bottom:1px solid #999;padding-bottom:8px;color:#222}
+.ba-old .o-l{text-align:center;color:#1a3fb0;text-decoration:underline;margin:9px 0 16px;word-spacing:10px}
+.ba-old table{width:100%;border-collapse:collapse}.ba-old td{border:1px solid #aaa;padding:6px 10px}.ba-old td:last-child{text-align:right}
+.ba-old .o-f{text-align:center;color:#666;margin-top:16px;font-size:.85rem}
+.ba-new{background:radial-gradient(90% 90% at 50% 0,#4A2413,#0F1119 70%);color:#C5C8D1;clip-path:inset(0 0 0 var(--x))}
+.ba-new .n-t{display:flex;justify-content:space-between;align-items:center;font-size:.85rem}
+.ba-new .n-t b{color:#fff;font-weight:900;font-stretch:125%;letter-spacing:.06em;font-size:1.05rem}
+.ba-new .n-t span{background:var(--orange);color:#fff;font-weight:700;padding:5px 12px;border-radius:6px}
+.ba-new .n-p{text-align:center;margin:20px 0 16px}
+.ba-new .n-p strong{display:block;color:#fff;font-size:2.9rem;line-height:1;font-weight:900;font-stretch:120%}
+.ba-new .n-p small{color:#FFB088;font-size:.88rem;display:block;margin-bottom:6px}
+.n-r{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.05);border-radius:9px;padding:9px 14px;margin-top:8px;font-size:.95rem}
+.n-r i{font-style:normal;font-weight:800;color:var(--orange);width:14px}.n-r b{color:#fff;font-weight:600;flex:1}.n-r span{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.n-r:first-of-type{background:rgba(240,98,26,.2)}
+.ba-tag{position:absolute;bottom:14px;z-index:2;font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:6px;background:rgba(18,19,24,.86);color:#fff;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px;background:var(--orange-d)}
+.ba-bar{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--orange);pointer-events:none;z-index:3}
+.ba-bar span{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--orange);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .2s}
+.ba:hover .ba-bar span{transform:scale(1.08)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;touch-action:pan-y}
+.ba:has(input:focus-visible){outline:3px solid var(--orange);outline-offset:3px}
+.note+.note{margin-top:6px}.note a{color:var(--ink);font-weight:700;text-decoration-color:var(--orange);text-underline-offset:4px}
+@media(max-width:860px){.have{gap:64px}.hv,.hv.flip{grid-template-columns:minmax(0,1fr);gap:28px}.hv.flip .hv-t{order:-1}}
+@media(max-width:600px){.rq-r{padding:15px 16px;gap:11px;font-size:.95rem}.rq-h{padding:14px 16px}.ba{height:372px}.ba-s{padding:18px 16px}.ba-new .n-p strong{font-size:2.4rem}}
 /* process timeline */
 .proc{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
 .proc-h{position:sticky;top:110px}
@@ -587,6 +637,7 @@ footer .links{display:flex;gap:22px}
       <a class="btn line" href="#work">See client work</a>
     </div>
     <p class="note in" style="--d:.65s">You see your homepage before you pay anything. <b>Open for new projects.</b></p>
+    <p class="note in" style="--d:.72s">Already have a site? <a href="#existing">I can take it over or fix it up</a>.</p>
   </div>
   <div class="hscene in" style="--d:.3s">
     <div class="blob" aria-hidden="true"></div>
@@ -775,6 +826,47 @@ footer .links{display:flex;gap:22px}
   </div></div>
 </div></section>
 
+<section id="existing"><div class="wrap">
+  <div class="rv sh"><h2>Already have a website?</h2><p>You don't have to start over. I can look after the site you have, or fix it up.</p></div>
+  <div class="have">
+    <div class="rv hv">
+      <div class="hv-t">
+        <h3>Developer slow or gone quiet?</h3>
+        <p>No worries, I've got you. I take over your site and keep it moving, with fast replies and fast updates on Discord.</p>
+        <ul><li>Fixes, new codes, prize changes and new features</li><li>One monthly price, agreed up front</li><li>You message me directly, no tickets and no middleman</li></ul>
+        <a class="btn primary" href="https://discord.com/users/436003903818170368" target="_blank" rel="noopener">DM me for monthly care <span class="arrow">→</span></a>
+      </div>
+      <div class="rq" id="rq" role="img" aria-label="Example list of site requests, each one marked as live">
+        <div class="rq-h">Your requests<small>Example</small></div>
+        <div class="rq-r"><span class="rq-c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5"/></svg></span><b>Change the race prize to $5,000</b><span class="rq-s">Sent</span></div>
+        <div class="rq-r"><span class="rq-c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5"/></svg></span><b>Leaderboard stopped updating</b><span class="rq-s">Sent</span></div>
+        <div class="rq-r"><span class="rq-c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5"/></svg></span><b>Add my new casino code</b><span class="rq-s">Sent</span></div>
+        <div class="rq-r"><span class="rq-c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5"/></svg></span><b>Menu is broken on phones</b><span class="rq-s">Sent</span></div>
+        <div class="rq-r"><span class="rq-c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5"/></svg></span><b>Swap the homepage banner</b><span class="rq-s">Sent</span></div>
+      </div>
+    </div>
+    <div class="rv hv flip">
+      <div class="ba" id="ba">
+        <div class="ba-s ba-old" aria-hidden="true"><div class="o-n">Nova's Rewards Page</div><div class="o-l">Home Codes Leaderboard</div>
+          <table><tr><td>1</td><td>Dr*****ke</td><td>$412,880</td></tr><tr><td>2</td><td>Ja*****ty</td><td>$318,450</td></tr><tr><td>3</td><td>Mo*****x7</td><td>$244,120</td></tr></table>
+          <div class="o-f">Last updated: 3 months ago</div></div>
+        <div class="ba-s ba-new" aria-hidden="true"><div class="n-t"><b>NOVA</b><span>Log in</span></div>
+          <div class="n-p"><small>Monthly race</small><strong>$75,000</strong></div>
+          <div class="n-r"><i>1</i><b>Dr*****ke</b><span>$412,880</span></div><div class="n-r"><i>2</i><b>Ja*****ty</b><span>$318,450</span></div><div class="n-r"><i>3</i><b>Mo*****x7</b><span>$244,120</span></div></div>
+        <span class="ba-tag l" aria-hidden="true">Example: before</span><span class="ba-tag r" aria-hidden="true">After</span>
+        <div class="ba-bar" aria-hidden="true"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare an example site before and after a revamp">
+      </div>
+      <div class="hv-t">
+        <h3>Need a few updates or a full revamp?</h3>
+        <p>Send me your link and tell me what bothers you about it. I'll tell you what I'd change and what it costs.</p>
+        <ul><li>Small jobs: one page, one bug, one new feature</li><li>Full revamp: new design on your own domain</li><li>Fixed price before I touch anything</li></ul>
+        <a class="btn line" href="https://discord.com/users/436003903818170368" target="_blank" rel="noopener">Send me your site <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <section id="about"><div class="wrap about rv">
   <div>
     <h2>Who's building it</h2>
@@ -829,7 +921,7 @@ footer .links{display:flex;gap:22px}
   <div class="side"><img class="plane" src="/cta-plane.webp" alt="" width="900" height="506" loading="lazy">
   <div class="send">
     <h3>What to send me</h3>
-    <ol><li>Your stream link</li><li>Your logo, or I'll make one</li><li>Your casino codes</li></ol>
+    <ol><li>Your stream link</li><li>Your logo, or I'll make one</li><li>Your casino codes</li><li>Already have a site? Just the link and what needs fixing</li></ol>
     <ul><li>The demo is free, with no strings attached</li><li>Fixed price agreed before any work starts</li><li>You own the site, the domain and the code</li></ul>
   </div></div>
 </div></div>
@@ -881,6 +973,30 @@ footer .links{display:flex;gap:22px}
       tl.style.setProperty('--p',p.toFixed(4));var y=r.top+20+(r.height-40)*p;
       lis.forEach(function(l){var n=l.querySelector('.tl-n').getBoundingClientRect();l.classList.toggle('on',n.top+n.height/2<=y+2)})}
     addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up()})();
+  /* already have a site: requests clear themselves, slider sweeps once */
+  (function(){
+    var rq=document.getElementById('rq'),ba=document.getElementById('ba');if(!rq||!ba)return;
+    var rows=[].slice.call(rq.querySelectorAll('.rq-r')),vis=false,i=0,st=0;
+    function set(r,c,t){r.classList.remove('go','ok');if(c)r.classList.add(c);r.querySelector('.rq-s').textContent=t}
+    if(RM||!('IntersectionObserver' in window))rows.forEach(function(r){set(r,'ok','Live')});
+    else{
+      new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.3}).observe(rq);
+      (function step(){
+        if(!vis)return setTimeout(step,300);
+        if(i>=rows.length){i=0;st=0;return setTimeout(function(){rows.forEach(function(r){set(r,'','Sent')});setTimeout(step,900)},4200)}
+        if(!st){set(rows[i],'go','On it');st=1;setTimeout(step,950)}
+        else{set(rows[i],'ok','Live');st=0;i++;setTimeout(step,420)}
+      })();
+    }
+    var inp=ba.querySelector('input'),own=false;
+    function x(v){ba.style.setProperty('--x',v+'%')}
+    inp.addEventListener('input',function(){own=true;x(inp.value)});
+    inp.addEventListener('pointerdown',function(){own=true});
+    if(!RM&&'IntersectionObserver' in window){
+      var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();var t0=performance.now();
+        (function f(t){if(own)return;var k=Math.min(1,Math.max(0,(t-t0)/3000));var v=50+34*Math.sin(k*Math.PI*2)*(1-k*.35);x(v);inp.value=v;if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.55});
+      o.observe(ba)}
+  })();
   /* contact: example chat types itself once it is on screen */
   (function(){var dm=document.getElementById('dm');if(!dm)return;var ms=[].slice.call(dm.querySelectorAll('.dm-m')),ty=dm.querySelector('.dm-typing');
     function sl(t){return new Promise(function(r){setTimeout(r,t)})}
