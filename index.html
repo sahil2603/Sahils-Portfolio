@@ -121,6 +121,7 @@ section{padding:110px 0 0}
 .browser .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#26272e}
 .browser .bar i{width:9px;height:9px;border-radius:50%;background:#4a4b55}
 .browser video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#111}
+.browser .still{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .browser .bar span{margin-left:12px;font-size:.75rem;color:#a7a9b4}
 .phone{position:absolute;right:-14px;bottom:0;width:23%;border-radius:18px;overflow:hidden;border:5px solid #1b1c22;box-shadow:0 20px 40px -18px rgba(18,19,24,.6);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .case:hover .browser{transform:translateY(-4px)}
@@ -623,7 +624,7 @@ footer .links{display:flex;gap:22px}
 </div></div>
 
 <section id="work"><div class="wrap">
-  <div class="rv sh"><h2>Client work</h2><p>All three sites are live today. Open them on your phone and try them.</p></div>
+  <div class="rv sh"><h2>Live work</h2><p>Three client sites and one of my own, all live today. Open them on your phone and try them.</p></div>
 
   <article class="rv case">
     <div class="shots">
@@ -679,6 +680,25 @@ footer .links{display:flex;gap:22px}
         <dt>Hosting</dt><dd>GitHub Pages and a Cloudflare Worker API</dd>
       </dl>
       <a class="btn line" href="https://liqd.vip" target="_blank" rel="noopener">Visit liqd.vip <span class="arrow">→</span></a>
+    </div>
+  </article>
+
+  <article class="rv case flip own">
+    <div class="shots">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>streamtoolstested.com</span></div><img class="still" src="/stt-desktop.webp" alt="Stream Tools Tested homepage" width="2160" height="1350" loading="lazy"></div>
+      <img class="phone" src="/stt-mobile.webp" alt="Stream Tools Tested on a phone" width="780" height="1688" loading="lazy">
+    </div>
+    <div>
+      <span class="live"><i></i>Live</span>
+      <h3>Stream Tools Tested</h3>
+      <p>My own site, not client work. It helps streamers fix Kick and OBS problems and work out what they earn.</p>
+      <dl class="facts">
+        <dt>Tools</dt><dd>Income calculator, OBS settings checker, Kick partner checker</dd>
+        <dt>Guides</dt><dd>Kick bots, alerts, chat, lag and Discord</dd>
+        <dt>Search</dt><dd>Sitemap, structured data and Search Console set up</dd>
+        <dt>Hosting</dt><dd>Cloudflare Workers, published from GitHub</dd>
+      </dl>
+      <a class="btn line" href="https://streamtoolstested.com" target="_blank" rel="noopener">Visit streamtoolstested.com <span class="arrow">→</span></a>
     </div>
   </article>
 </div></section>
